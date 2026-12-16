@@ -1,0 +1,470 @@
+/* ==========================================================================
+   J.A.R.V.I.S. Core Blue — İnteraktif Yetkinlik Radarı (radar.css)
+   Sıfır bağımlılıklı saf SVG HUD Radar Grafiği & Yan Detay Paneli.
+   Classic Blue HUD, Clean Mode ve mobil/dokunmatik görünümle tam uyumludur.
+   ========================================================================== */
+
+#radar-section {
+    margin-top: 28px;
+    text-align: center;
+    position: relative;
+}
+
+.radar-module-card {
+    background: var(--card-bg, rgba(16, 22, 30, 0.88));
+    border: 1px solid rgba(0, 191, 255, 0.25);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: left;
+    backdrop-filter: blur(5px);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.25s ease;
+}
+
+.radar-module-card:hover {
+    border-color: var(--primary-color, #00bfff);
+    box-shadow: 0 0 28px rgba(0, 191, 255, 0.18);
+}
+
+.radar-module-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-color, #00bfff), transparent);
+    opacity: 0.75;
+}
+
+.radar-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+}
+
+.radar-head h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: var(--heading-gold, #f0e68c);
+    font-size: 1.18em;
+}
+
+.radar-head-tag {
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 0.74em;
+    letter-spacing: 1.4px;
+    color: var(--primary-color, #00bfff);
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+/* İki Sütunlu HUD Yerleşimi (Sol: SVG Radar, Sağ: Detay Paneli) */
+.radar-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.05fr) minmax(260px, 1fr);
+    gap: 22px;
+    align-items: center;
+}
+
+/* Sol Panel: SVG Radar Sahnesi */
+.radar-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.radar-svg-wrap {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+}
+
+.radar-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+/* SVG İç Eleman Stilleri */
+.radar-outer-ring {
+    fill: rgba(0, 191, 255, 0.025);
+    stroke: rgba(0, 191, 255, 0.22);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.radar-tick {
+    stroke: rgba(0, 191, 255, 0.28);
+    stroke-width: 1;
+}
+
+.radar-grid-poly {
+    fill: none;
+    stroke: rgba(0, 191, 255, 0.16);
+    stroke-width: 1;
+}
+
+.radar-grid-poly.outer {
+    stroke: rgba(0, 191, 255, 0.34);
+}
+
+.radar-axis-line {
+    stroke: rgba(0, 191, 255, 0.2);
+    stroke-width: 1;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease;
+}
+
+.radar-axis-line.active {
+    stroke: var(--primary-color, #00bfff);
+    stroke-width: 1.8;
+}
+
+/* Dönen Hafif Radar Tarama (Sweep) Efekti */
+.radar-sweep-group {
+    transform-box: view-box;
+    transform-origin: 240px 208px;
+    animation: skillRadarSweep 7.5s linear infinite;
+    pointer-events: none;
+}
+
+.radar-data-poly {
+    fill: rgba(0, 191, 255, 0.2);
+    stroke: var(--primary-color, #00bfff);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 8px rgba(0, 191, 255, 0.55));
+    transition: fill 0.25s ease;
+}
+
+.radar-ring-label {
+    fill: rgba(139, 148, 158, 0.65);
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 9px;
+    pointer-events: none;
+}
+
+.radar-node {
+    cursor: none;
+    outline: none;
+}
+
+.radar-node-hit {
+    fill: transparent;
+}
+
+.radar-node-pulse {
+    fill: rgba(0, 191, 255, 0.25);
+    stroke: var(--primary-color, #00bfff);
+    stroke-width: 1;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.radar-node.active .radar-node-pulse,
+.radar-node:hover .radar-node-pulse {
+    opacity: 1;
+    animation: radarNodePulse 1.8s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.radar-node-dot {
+    fill: #080a0c;
+    stroke: var(--primary-color, #00bfff);
+    stroke-width: 2.2;
+    transition: fill 0.2s ease, r 0.2s ease;
+}
+
+.radar-node:hover .radar-node-dot,
+.radar-node.active .radar-node-dot {
+    fill: #ffffff;
+    stroke: var(--primary-color, #00bfff);
+    filter: drop-shadow(0 0 8px var(--primary-color, #00bfff));
+}
+
+.radar-axis-label {
+    fill: #b8c4d0;
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: none;
+    transition: fill 0.2s ease;
+    user-select: none;
+}
+
+.radar-axis-label:hover,
+.radar-axis-label.active {
+    fill: var(--primary-color, #00bfff);
+}
+
+.radar-axis-score-sub {
+    fill: var(--primary-color, #00bfff);
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+/* Alt Hızlı Seçim Butonları */
+.radar-axis-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 12px;
+    width: 100%;
+}
+
+.radar-pill-btn {
+    background: rgba(8, 12, 18, 0.85);
+    border: 1px solid rgba(0, 191, 255, 0.26);
+    color: var(--text-color, #c9d1d9);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 0.72em;
+    letter-spacing: 0.5px;
+    cursor: none;
+    transition: all 0.2s ease;
+}
+
+.radar-pill-btn:hover {
+    border-color: var(--primary-color, #00bfff);
+    color: var(--primary-color, #00bfff);
+}
+
+.radar-pill-btn.active {
+    background: var(--primary-color, #00bfff);
+    color: #080a0c;
+    border-color: var(--primary-color, #00bfff);
+    font-weight: 700;
+    box-shadow: 0 0 14px rgba(0, 191, 255, 0.45);
+}
+
+/* Sağ Panel: İnteraktif HUD Bilgi Paneli */
+.radar-detail-panel {
+    background: rgba(8, 12, 18, 0.78);
+    border: 1px solid rgba(0, 191, 255, 0.28);
+    border-left: 3px solid var(--primary-color, #00bfff);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 290px;
+    position: relative;
+}
+
+.radar-detail-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed rgba(0, 191, 255, 0.28);
+}
+
+.radar-detail-code {
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 0.7em;
+    letter-spacing: 1.6px;
+    color: var(--primary-color, #00bfff);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.radar-detail-title {
+    margin: 0;
+    color: var(--text-strong, #f0f6fc);
+    font-size: 1.12em;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.radar-score-badge {
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 1.05em;
+    font-weight: 700;
+    color: var(--primary-color, #00bfff);
+    background: rgba(0, 191, 255, 0.1);
+    border: 1px solid rgba(0, 191, 255, 0.4);
+    border-radius: 8px;
+    padding: 6px 11px;
+    text-shadow: 0 0 10px rgba(0, 191, 255, 0.45);
+    flex-shrink: 0;
+}
+
+.radar-meter-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 191, 255, 0.16);
+}
+
+.radar-meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0077b6, var(--primary-color, #00bfff));
+    box-shadow: 0 0 12px var(--primary-color, #00bfff);
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.radar-detail-desc {
+    margin: 0;
+    font-size: 0.9em;
+    line-height: 1.62;
+    color: var(--text-color, #c9d1d9);
+}
+
+.radar-tools-label {
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 0.72em;
+    letter-spacing: 1.5px;
+    color: var(--muted-color, #8b949e);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.radar-tools-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.radar-tool-chip {
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 0.75em;
+    color: #d0ecfa;
+    background: rgba(0, 191, 255, 0.09);
+    border: 1px solid rgba(0, 191, 255, 0.28);
+    padding: 4px 10px;
+    border-radius: 5px;
+}
+
+.radar-detail-hint {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 191, 255, 0.12);
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 0.72em;
+    color: var(--muted-color, #8b949e);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.radar-tier-pill {
+    font-size: 0.92em;
+    font-weight: 700;
+    color: #00ff88;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   CLEAN MODE & DOKUNMATİK / MOBİL UYUMLULUK
+   ========================================================================== */
+body.clean-mode .radar-module-card {
+    background: #161b22;
+    border-color: #30363d;
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+body.clean-mode .radar-module-card::before,
+body.clean-mode .radar-sweep-group {
+    display: none;
+}
+
+body.clean-mode .radar-detail-panel {
+    background: #0d1117;
+    border-color: #30363d;
+    border-left-color: var(--primary-color, #38bdf8);
+}
+
+body.clean-mode .radar-data-poly {
+    filter: none;
+    fill: rgba(56, 189, 248, 0.18);
+}
+
+body.clean-mode .radar-meter-fill {
+    box-shadow: none;
+}
+
+body.clean-mode .radar-score-badge {
+    text-shadow: none;
+}
+
+body.clean-mode .radar-node,
+body.clean-mode .radar-axis-label,
+body.clean-mode .radar-pill-btn {
+    cursor: pointer !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .radar-node,
+    .radar-axis-label,
+    .radar-pill-btn {
+        cursor: auto !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .radar-sweep-group,
+    .radar-node-pulse {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .radar-module-card {
+        padding: 16px;
+        backdrop-filter: none;
+    }
+
+    .radar-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .radar-svg-wrap {
+        max-width: 340px;
+    }
+
+    .radar-detail-panel {
+        padding: 15px;
+        min-height: auto;
+    }
+
+    .radar-detail-title {
+        font-size: 1.02em;
+    }
+
+    .radar-pill-btn {
+        font-size: 0.7em;
+        padding: 5px 9px;
+    }
+}
+
+@keyframes skillRadarSweep {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes radarNodePulse {
+    0% { transform: scale(0.85); opacity: 0.85; }
+    100% { transform: scale(1.75); opacity: 0; }
+}
