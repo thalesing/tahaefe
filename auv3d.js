@@ -205,12 +205,14 @@
     const CAMERA_PRESETS = {
         nazli: {
             default: { pos: [3.45, 1.85, 3.65], target: [0, 0.05, 0] },
+            exploded: { pos: [4.75, 2.25, 5.05], target: [0, 0.05, 0.08] },
             physical: { pos: [3.95, 2.25, 2.75], target: [0, -0.05, 0] },
             sensors: { pos: [2.25, -0.55, 2.65], target: [0.35, -0.45, 0.9] },
             power: { pos: [1.95, 1.15, 1.65], target: [0, 0.35, 0.05] }
         },
         atilay: {
             default: { pos: [3.15, 1.85, 3.25], target: [0, 0.02, 0] },
+            exploded: { pos: [4.45, 2.15, 4.65], target: [0, 0.06, 0.05] },
             physical: { pos: [3.6, 2.15, 2.45], target: [0, 0.05, 0] },
             sensors: { pos: [2.1, 0.35, 2.55], target: [0.15, -0.15, 0.85] },
             power: { pos: [2.05, 1.05, 1.25], target: [0, 0.05, -0.05] }
@@ -241,6 +243,7 @@
     let scanRingMesh = null;
     let scanParticles = null;
     let floorGrid = null;
+    let baseRing = null;
     let clock = null;
     let rafId = null;
 
@@ -447,6 +450,17 @@
             state.exploded = !state.exploded;
             e.currentTarget.classList.toggle("active", state.exploded);
             e.currentTarget.setAttribute("aria-pressed", String(state.exploded));
+            if (state.exploded) {
+                state.activeFocus = null;
+                applySubsystemHighlight();
+                animateCameraTo(CAMERA_PRESETS[state.vehicle].exploded);
+            } else if (!state.activeFocus) {
+                animateCameraTo(
+                    state.exploded
+                        ? CAMERA_PRESETS[state.vehicle].exploded
+                        : CAMERA_PRESETS[state.vehicle].default
+                );
+            }
             updateUiText();
         });
 
@@ -1366,6 +1380,29 @@
             return rail;
         }
 
+        // --- Yardımcı: Patlatılmış Görünüm CAD Kesikli Hizalama Çizgileri ---
+        function createExplodeGuides(segments) {
+            const positions = [];
+            segments.forEach(([a, b]) => {
+                positions.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+            });
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+            const mat = new THREE.LineDashedMaterial({
+                color: 0x00bfff,
+                dashSize: 0.075,
+                gapSize: 0.055,
+                transparent: true,
+                opacity: 0,
+                depthWrite: false
+            });
+            const lines = new THREE.LineSegments(geo, mat);
+            lines.computeLineDistances();
+            lines.visible = false;
+            lines.userData.isExplodeGuide = true;
+            return lines;
+        }
+
         const tubeY = 0.36;
         const tubeLen = 1.74;
         const tubeRad = 0.44;
@@ -1410,7 +1447,7 @@
         rearClamp.position.z = -tubeLen / 2 + 0.015;
         tubeGroup.add(rearInnerRing, rearClamp);
 
-        registerPart(tubeGroup, "physical", [0, 0.76, 0], true);
+        registerPart(tubeGroup, "physical", [0, 1.08, 0], true);
 
         // =====================================================================
         // B) ÖN ŞEFFAF KUBBE + BELİRGİN GÜMÜŞ CNC FLANŞ + 10 ALYAN CIVATA
@@ -1450,7 +1487,7 @@
         domeMesh.position.z = 0.025;
         domeGroup.add(domeMesh);
 
-        registerPart(domeGroup, "sensors", [0, 0.3, 0.88], true);
+        registerPart(domeGroup, "sensors", [0, 0.02, 1.18], true);
 
         // =====================================================================
         // C) ARKA BASINÇ KAPAĞI & PENETRATOR RAKORLARI
@@ -1482,7 +1519,7 @@
             pen.position.set(i * 0.11, -0.08, -0.13);
             rearGroup.add(pen);
         }
-        registerPart(rearGroup, "physical", [0, 0.15, -0.85], true);
+        registerPart(rearGroup, "physical", [0, 0.02, -0.92], true);
 
         // =====================================================================
         // D) TÜP İÇİ YOĞUN ELEKTRONİKLER (Mavi 4S6P + 3DEB-2.0 PCB + Heatsink + Kablolar + Kamera)
@@ -1521,7 +1558,7 @@
         const batMidRailR = batMidRailL.clone();
         batMidRailR.position.x = 0.27;
         batteryGroup.add(batTopPlate, batMidRailL, batMidRailR);
-        registerPart(batteryGroup, "power", [-0.56, 0.26, 0.28], false);
+        registerPart(batteryGroup, "power", [0, 0.02, 0.26], false);
 
         // Orta & Arka Katmanlı Yeşil 3DEB-2.0 PCB Yığını + Siyah Soğutucu + Sarı/Kırmızı Kablo Demetleri
         const pcbGroup = new THREE.Group();
@@ -1607,7 +1644,7 @@
         pcbGroup.add(l1, l2, l3);
         leds.push(l1, l2, l3);
 
-        registerPart(pcbGroup, "power", [0, 0.18, -0.3], false);
+        registerPart(pcbGroup, "power", [0, 0.04, -0.08], false);
 
         // Manyetik Reed Switch Modülü
         const reedGroup = new THREE.Group();
@@ -1620,7 +1657,7 @@
         reedLead.rotation.z = Math.PI / 2;
         reedLead.position.y = 0.024;
         reedGroup.add(reedBoard, reedGlassTube, reedLead);
-        registerPart(reedGroup, "power", [0.5, 0.56, 0.18], false);
+        registerPart(reedGroup, "power", [0.34, 0.22, 0.08], false);
 
         // Ön Kubbe İçi Gerçekçi Siyah Kamera Lens Grubu
         const cameraGroup = new THREE.Group();
@@ -1643,26 +1680,27 @@
         lensOptic.rotation.x = Math.PI / 2;
         lensOptic.position.z = 0.178;
         cameraGroup.add(camBulkhead, lensOuter, lensStep, lensBezel, lensOptic);
-        registerPart(cameraGroup, "sensors", [0, 0.18, 0.48], false);
+        registerPart(cameraGroup, "sensors", [0, 0.02, 0.62], false);
 
         // =====================================================================
         // E) DELİKLİ SİYAH ANODİZE KANATLAR + 4 DİKEY + 2 AÇIK YATAY İTİCİ
         // =====================================================================
-        const wingsGroup = new THREE.Group();
         const wingY = 0.11;
         const boltHeadGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.022, 8);
         const washerGeo = new THREE.CylinderGeometry(0.032, 0.032, 0.008, 12);
 
         [-1, 1].forEach((side) => {
+            const sideWingGroup = new THREE.Group();
+
             // 2 dairesel delikli swept mat siyah kanat plakası
             const wingPlate = createNazliWingPlate(side);
             wingPlate.position.y = wingY;
-            wingsGroup.add(wingPlate);
+            sideWingGroup.add(wingPlate);
 
             // Karbon fiber iç yan destek kirişi
             const cfSupport = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.075, 1.48), mats.carbonFiber);
             cfSupport.position.set(side * 0.43, wingY - 0.038, 0.01);
-            wingsGroup.add(cfSupport);
+            sideWingGroup.add(cfSupport);
 
             // Kanat kenarlarında gümüş alyan cıvata grupları (Referans fotoğraftaki 3'lü cıvata dizileri)
             const boltClusters = [
@@ -1675,22 +1713,24 @@
                 w.position.set(bx, wingY + 0.041, bz);
                 const b = new THREE.Mesh(boltHeadGeo, mats.stainlessBolt);
                 b.position.set(bx, wingY + 0.05, bz);
-                wingsGroup.add(w, b);
+                sideWingGroup.add(w, b);
             });
 
             // 2 Adet Dikey Kanat İticisi (Her yuvanın merkezine tam oturur: z = +0.36 ve z = -0.38)
             [0.36, -0.38].forEach((tz, idx) => {
                 const vt = createNazliVerticalThruster((idx + (side > 0 ? 1 : 0)) % 2 === 0 ? 1 : -1);
                 vt.position.set(side * 0.72, wingY + 0.02, tz);
-                wingsGroup.add(vt);
+                sideWingGroup.add(vt);
             });
 
-            // 1 Adet İnce Duvarlı Açık Yatay İtici (G350 — ön ve arka dikey itici konilerinin tam orta hizasında)
+            // Yan kanatlar elektronik tepsinin altına ve yanlara (±X, -Y) çakışmasız ayrılır
+            registerPart(sideWingGroup, "physical", [side * 0.44, -0.46, 0], true);
+
+            // 1 Adet İnce Duvarlı Açık Yatay İtici (G350 — alt şasi ile birlikte aşağı ve yanlara açılır)
             const ht = createNazliHorizontalThruster(side, side);
             ht.position.set(side * 0.76, -0.3, 0.01);
-            registerPart(ht, "physical", [side * 0.44, -0.14, 0], true);
+            registerPart(ht, "physical", [side * 0.54, -0.92, 0], true);
         });
-        registerPart(wingsGroup, "physical", [0, 0.22, 0], true);
 
         // =====================================================================
         // F) PARLAK FIRÇALANMIŞ SLOTLU ALÜMİNYUM ALT ŞASİ + 3'LÜ TERS ÜÇGEN LED POD
@@ -1752,16 +1792,36 @@
         ledPodBottom.position.set(0, -0.47, 0.84);
         chassisGroup.add(ledPodLeft, ledPodRight, ledPodBottom);
 
-        registerPart(chassisGroup, "physical", [0, -0.5, 0], true);
+        registerPart(chassisGroup, "physical", [0, -0.96, 0], true);
 
         // =====================================================================
         // G) ALT HİDROFON DİZİLİMİ & DYP-L08 ULTRASONİK SENSÖR
         // =====================================================================
         const hydroGroup = createHydrophoneArray(mats);
         hydroGroup.position.set(0, -0.56, 0.14);
-        registerPart(hydroGroup, "sensors", [0, -0.94, 0.24], false);
+        registerPart(hydroGroup, "sensors", [0, -1.28, 0.16], false);
 
-        return { root, parts, propellers, leds };
+        // =====================================================================
+        // H) PATLATILMIŞ GÖRÜNÜM KESİKLİ CYAN CAD HİZALAMA ÇİZGİLERİ
+        // =====================================================================
+        const guideLines = createExplodeGuides([
+            // Dikey tüp -> elektronik -> şasi ön & arka hizalama eksenleri
+            [[0, 1.0, 0.78], [0, -1.12, 0.78]],
+            [[0, 1.0, -0.78], [0, -1.12, -0.78]],
+            // Ön-arka ana koaksiyel eksen (ön kubbe -> kamera -> batarya/PCB -> arka kapak)
+            [[0, 0.38, 2.02], [0, 0.38, -1.8]],
+            // Sol & sağ kanat dışa açılım hizalama çizgileri
+            [[-0.36, -0.34, 0.0], [-0.88, -0.34, 0.0]],
+            [[0.36, -0.34, 0.0], [0.88, -0.34, 0.0]],
+            // Sol & sağ yatay itici (G350) -> alt şasi orta bağlantı hizalama çizgileri
+            [[-0.36, -1.22, 0.01], [-1.08, -1.22, 0.01]],
+            [[0.36, -1.22, 0.01], [1.08, -1.22, 0.01]],
+            // Alt şasi -> hidrofon dizilimi dikey hizalama
+            [[0, -1.36, 0.22], [0, -1.82, 0.28]]
+        ]);
+        root.add(guideLines);
+
+        return { root, parts, propellers, leds, guideLines };
     }
 
     // =========================================================================
@@ -1793,7 +1853,7 @@
         );
         tubeMesh.rotation.x = Math.PI / 2;
         tubeGroup.add(tubeMesh);
-        registerPart(tubeGroup, "physical", [0, -0.15, 0], true);
+        registerPart(tubeGroup, "physical", [0, 0.84, 0], true);
 
         // B) Büyük Ön Şeffaf Kubbe + 8-Cıvatalı Fırçalanmış Alüminyum Halka (Referans Görsel 2)
         const domeGroup = new THREE.Group();
@@ -1807,7 +1867,7 @@
         const domeBolts = createBoltRing(tubeRad + 0.015, 8, "z", mats.stainlessBolt);
         domeBolts.position.z = 0.035;
         domeGroup.add(domeMesh, silverFlange, domeBolts);
-        registerPart(domeGroup, "sensors", [0, 0.06, 0.85], true);
+        registerPart(domeGroup, "sensors", [0, 0, 1.12], true);
 
         // C) CNC Mat-Siyah Kompakt Ön/Arka Gövde Çerçevesi
         const frameGroup = new THREE.Group();
@@ -1826,7 +1886,7 @@
             frameGroup.add(lowSkid);
         });
         frameGroup.add(frontBulkhead, rearBulkhead);
-        registerPart(frameGroup, "physical", [0, -0.42, 0], true);
+        registerPart(frameGroup, "physical", [0, -0.92, 0], true);
 
         // D) Fırçalanmış Gümüş Alüminyum Üst Güverte + 2 Üst LED Pod + Montaj Direği (Referans Görsel 2)
         const deckGroup = new THREE.Group();
@@ -1859,37 +1919,35 @@
         ball.position.set(0, 0.65, 0.14);
         deckGroup.add(mast, ball);
 
-        registerPart(deckGroup, "physical", [0, 0.78, 0], true);
+        registerPart(deckGroup, "physical", [0, 1.48, 0], true);
 
-        // E) 6 Adet İkonik BEYAZ Nozullu İtici (4 Köşe Dikey + 2 Yan Yatay — Referans Görsel 2)
-        const thrustersGroup = new THREE.Group();
+        // E) 6 Adet İkonik BEYAZ Nozullu İtici (Sol & Sağ ayrı gruplanarak patlatmada yanlara temiz açılır)
         const armGeo = new THREE.BoxGeometry(0.26, 0.06, 0.09);
-
-        // 4 köşe dikey beyaz itici
-        [
-            [-0.78, 0.24, 0.46, 1],
-            [0.78, 0.24, 0.46, -1],
-            [-0.78, 0.24, -0.44, -1],
-            [0.78, 0.24, -0.44, 1]
-        ].forEach(([tx, ty, tz, dir]) => {
-            const vt = createThruster(mats, {
-                shroudMat: mats.whiteShroud,
-                coneMat: mats.whiteShroud,
-                bladeMat: mats.darkAlum,
-                scale: 0.96,
-                propellersList: propellers,
-                spinDir: dir
-            });
-            vt.position.set(tx, ty, tz);
-            thrustersGroup.add(vt);
-
-            const arm = new THREE.Mesh(armGeo, mats.brushedSilver);
-            arm.position.set(tx * 0.72, ty + 0.02, tz);
-            thrustersGroup.add(arm);
-        });
-
-        // 2 yan yatay beyaz itici (gövde yanlarında — Referans Görsel 2)
         [-1, 1].forEach((side) => {
+            const sideThrusters = new THREE.Group();
+
+            // 2 köşe dikey beyaz itici (ön ve arka)
+            [
+                [0.46, side > 0 ? -1 : 1],
+                [-0.44, side > 0 ? 1 : -1]
+            ].forEach(([tz, dir]) => {
+                const vt = createThruster(mats, {
+                    shroudMat: mats.whiteShroud,
+                    coneMat: mats.whiteShroud,
+                    bladeMat: mats.darkAlum,
+                    scale: 0.96,
+                    propellersList: propellers,
+                    spinDir: dir
+                });
+                vt.position.set(side * 0.78, 0.24, tz);
+                sideThrusters.add(vt);
+
+                const arm = new THREE.Mesh(armGeo, mats.brushedSilver);
+                arm.position.set(side * 0.56, 0.26, tz);
+                sideThrusters.add(arm);
+            });
+
+            // 1 yan yatay beyaz itici
             const ht = createThruster(mats, {
                 shroudMat: mats.whiteShroud,
                 coneMat: mats.whiteShroud,
@@ -1900,29 +1958,58 @@
             });
             ht.rotation.x = Math.PI / 2;
             ht.position.set(side * 0.76, -0.14, 0.0);
-            thrustersGroup.add(ht);
+            sideThrusters.add(ht);
 
             const hArm = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.24, 12), mats.whiteShroud);
             hArm.rotation.z = Math.PI / 2;
             hArm.position.set(side * 0.56, -0.14, 0.0);
-            thrustersGroup.add(hArm);
+            sideThrusters.add(hArm);
+
+            registerPart(sideThrusters, "physical", [side * 0.58, -0.14, 0], true);
         });
 
-        registerPart(thrustersGroup, "physical", [0, 0.14, 0], true);
-
-        // F) İç Elektronikler (Kompakt 3DEB-2.0 PCB, 4S6P Batarya, Reed Switch, Geniş Kubbe Kamera)
+        // F) İç Elektronikler (Merkez eksende temiz katmanlı — çakışma yok)
         const elec = createInternalElectronics(mats, { length: tubeLen, compact: true, ledArray: leds });
-        registerPart(elec.pcbGroup, "power", [0, 0.06, -0.35], false);
-        registerPart(elec.batteryGroup, "power", [-0.55, -0.05, 0.18], false);
-        registerPart(elec.reedGroup, "power", [0.55, 0.28, 0.1], false);
-        registerPart(elec.cameraGroup, "sensors", [0, 0.02, 0.42], false);
+        registerPart(elec.pcbGroup, "power", [0, 0, -0.22], false);
+        registerPart(elec.batteryGroup, "power", [0, 0, 0.26], false);
+        registerPart(elec.reedGroup, "power", [0.34, 0.16, 0.06], false);
+        registerPart(elec.cameraGroup, "sensors", [0, 0, 0.58], false);
 
         // G) Alt Hidrofon Dizilimi & DYP-L08
         const hydroGroup = createHydrophoneArray(mats);
         hydroGroup.position.set(0, -0.5, 0.08);
-        registerPart(hydroGroup, "sensors", [0, -0.88, 0.2], false);
+        registerPart(hydroGroup, "sensors", [0, -1.24, 0.14], false);
 
-        return { root, parts, propellers, leds };
+        // H) Atılay Patlatılmış Görünüm Kesikli Cyan CAD Hizalama Çizgileri
+        const guideGeo = new THREE.BufferGeometry();
+        const gPts = [
+            // Dikey üst güverte -> tüp -> elektronik -> CNC çerçeve -> hidrofon
+            0, 1.92, 0.5, 0, -1.68, 0.5,
+            0, 1.92, -0.5, 0, -1.35, -0.5,
+            // Koaksiyel ön kubbe -> kamera -> batarya/PCB
+            0, 0, 1.72, 0, 0, -0.82,
+            // Sol & sağ beyaz itici grupları dışa açılım hizalama çizgileri
+            -0.46, -0.14, 0, -1.16, -0.14, 0,
+            0.46, -0.14, 0, 1.16, -0.14, 0
+        ];
+        guideGeo.setAttribute("position", new THREE.Float32BufferAttribute(gPts, 3));
+        const guideLines = new THREE.LineSegments(
+            guideGeo,
+            new THREE.LineDashedMaterial({
+                color: 0x00bfff,
+                dashSize: 0.075,
+                gapSize: 0.055,
+                transparent: true,
+                opacity: 0,
+                depthWrite: false
+            })
+        );
+        guideLines.computeLineDistances();
+        guideLines.visible = false;
+        guideLines.userData.isExplodeGuide = true;
+        root.add(guideLines);
+
+        return { root, parts, propellers, leds, guideLines };
     }
 
     // =========================================================================
@@ -2179,7 +2266,7 @@
         }
         scene.add(floorGrid);
 
-        const baseRing = new THREE.Mesh(
+        baseRing = new THREE.Mesh(
             new THREE.RingGeometry(1.48, 1.54, 64),
             new THREE.MeshBasicMaterial({ color: 0x00bfff, transparent: true, opacity: 0.32, side: THREE.DoubleSide })
         );
@@ -2328,7 +2415,7 @@
                 }
             });
 
-            // 2) Patlatılmış Görünüm (Exploded View) akıcı interpolasyon
+            // 2) Patlatılmış Görünüm (Exploded View) akıcı interpolasyon + CAD kılavuz çizgileri
             const targetEx = state.exploded ? 1 : 0;
             state.explodeProgress += (targetEx - state.explodeProgress) * Math.min(1, dt * 6.5);
             activeModel.parts.forEach((part) => {
@@ -2338,6 +2425,20 @@
                     state.explodeProgress
                 );
             });
+
+            // CAD kesikli cyan hizalama çizgilerini patlatma oranına göre yumuşak göster
+            if (activeModel.guideLines && activeModel.guideLines.material) {
+                const showGuide = state.explodeProgress > 0.06;
+                activeModel.guideLines.visible = showGuide;
+                if (showGuide) {
+                    activeModel.guideLines.material.opacity = Math.max(0, (state.explodeProgress - 0.12) / 0.88) * 0.62;
+                }
+            }
+
+            // Zemin ızgarası & taban halkası patlatılmış alt şasiyle çakışmasın diye yumuşak alçalır
+            const floorY = -0.92 - state.explodeProgress * 0.96;
+            if (floorGrid) floorGrid.position.y = floorY;
+            if (baseRing) baseRing.position.y = floorY + 0.005;
         }
 
         // 3) Holografik Araç Geçiş Simülasyonu
@@ -2371,7 +2472,11 @@
                     newModel.root.visible = true;
                     applyHoloWire(newModel, true);
                 }
-                animateCameraTo(CAMERA_PRESETS[state.vehicle].default);
+                animateCameraTo(
+                    state.exploded
+                        ? CAMERA_PRESETS[state.vehicle].exploded
+                        : CAMERA_PRESETS[state.vehicle].default
+                );
                 updateUiText();
             }
 
