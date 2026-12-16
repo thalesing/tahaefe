@@ -60,13 +60,13 @@
                             focusText: "FİZİKSEL MİMARİ: CNC anodize alüminyum çerçeve, karbon yan destekler ve 6 adet nozullu su altı iticisi."
                         },
                         sensors: {
-                            title: "📡 Sensörler & Akustik",
+                            title: "📡 Sensörler",
                             items: [
                                 "BNO055 9-DOF IMU yönelim sensörü",
                                 "DYP-L08 su altı ultrasonik mesafe sensörü",
-                                "Ön kubbe kamera + simülasyonu doğrulanmış hidrofon dizilimi"
+                                "Ön kubbe optik kamera sistemi"
                             ],
-                            focusText: "SENSÖRLER & AKUSTİK: Ön kubbe optik kamera, DYP-L08 mesafe sensörü ve alt hidrofon dizilimi odaklandı."
+                            focusText: "SENSÖRLER: Ön kubbe optik kamera ve DYP-L08 mesafe sensörü odaklandı."
                         },
                         power: {
                             title: "🔋 Güç & Elektronik",
@@ -93,13 +93,13 @@
                             focusText: "FİZİKSEL MİMARİ: Düşük sürtünmeli kompakt CNC gövde, fırçalanmış metal üst kapak ve 6 beyaz nozullu itici."
                         },
                         sensors: {
-                            title: "📡 Sensörler & Akustik",
+                            title: "📡 Sensörler",
                             items: [
                                 "BNO055 IMU + yüksek hassasiyetli derinlik sensörü",
-                                "DYP-L08 akustik mesafe & 2x üst LED aydınlatma",
-                                "Geniş açılı ön kubbe kamera + simülasyonu doğrulanmış hidrofon"
+                                "DYP-L08 ultrasonik mesafe & 2x üst LED aydınlatma",
+                                "Geniş açılı ön kubbe optik kamera sistemi"
                             ],
-                            focusText: "SENSÖRLER & AKUSTİK: Geniş kubbe optik sistem, üst çift LED pod ve alt akustik hidrofon dizilimi."
+                            focusText: "SENSÖRLER: Geniş kubbe optik kamera, DYP-L08 mesafe sensörü ve üst çift LED pod odaklandı."
                         },
                         power: {
                             title: "🔋 Güç & Elektronik",
@@ -145,13 +145,13 @@
                             focusText: "PHYSICAL ARCHITECTURE: CNC anodized aluminum frame, carbon supports, and 6 shrouded underwater thrusters."
                         },
                         sensors: {
-                            title: "📡 Sensors & Acoustics",
+                            title: "📡 Sensors",
                             items: [
                                 "BNO055 9-DOF IMU orientation telemetry",
                                 "DYP-L08 underwater ultrasonic ranging sensor",
-                                "Front dome camera + simulation-verified hydrophone array"
+                                "Front dome optical camera system"
                             ],
-                            focusText: "SENSORS & ACOUSTICS: Focused on front dome optical lens, DYP-L08 ranging unit, and bottom hydrophone array."
+                            focusText: "SENSORS: Focused on front dome optical camera and DYP-L08 ranging sensor."
                         },
                         power: {
                             title: "🔋 Power & Electronics",
@@ -178,13 +178,13 @@
                             focusText: "PHYSICAL ARCHITECTURE: Low-drag compact CNC body, brushed metallic deck, and 6 satin-white shrouded thrusters."
                         },
                         sensors: {
-                            title: "📡 Sensors & Acoustics",
+                            title: "📡 Sensors",
                             items: [
                                 "BNO055 IMU + precision pressure/depth telemetry",
-                                "DYP-L08 acoustic rangefinder & dual top LED flood pods",
-                                "Wide-angle dome camera + simulation-verified hydrophone array"
+                                "DYP-L08 ultrasonic rangefinder & dual top LED flood pods",
+                                "Wide-angle front dome optical camera system"
                             ],
-                            focusText: "SENSORS & ACOUSTICS: Wide front dome camera, top dual LED pods, and belly acoustic hydrophone array."
+                            focusText: "SENSORS: Focused on wide front dome optical camera, DYP-L08 rangefinder, and top dual LED pods."
                         },
                         power: {
                             title: "🔋 Power & Electronics",
