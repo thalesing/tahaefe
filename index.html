@@ -250,7 +250,8 @@
             <!-- Web3Forms / Formspree Hazır İletişim Formu -->
             <div class="comm-form-card">
                 <h3 class="comm-form-title" id="comm-form-title">ŞİFRELİ MESAJ İLETİMİ</h3>
-                <form id="comm-form" novalidate>
+                <form name="iletisim" method="POST" data-netlify="true">
+                    <input type="hidden" name="form-name" value="iletisim">
                     <div class="form-grid-2">
                         <div class="form-field">
                             <label for="cf-name" id="lbl-cf-name">AD / ÇAĞRI İŞARETİ</label>
