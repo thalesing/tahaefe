@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="mobil.css?v=4">
     <link rel="stylesheet" href="certificates.css?v=1">
     <link rel="stylesheet" href="radar.css?v=1">
+    <link rel="stylesheet" href="brief.css?v=1">
 </head>
 <body>
 
@@ -53,6 +54,10 @@
             <button type="button" id="top-terminal-btn" class="hud-ctrl-btn" title="Terminal (Ctrl+K)">
                 <span>&gt;_</span>
                 <span id="top-terminal-label">TERMİNAL</span>
+            </button>
+            <button type="button" id="brief-trigger-btn" class="hud-ctrl-btn brief-trigger-btn" title="30 Saniyede Taha — Hızlı Özet (Executive Brief)">
+                <span class="brief-trigger-dot" aria-hidden="true"></span>
+                <span id="brief-trigger-label">30s Özet</span>
             </button>
         </div>
 
@@ -377,5 +382,6 @@
     <script src="app.js?v=4"></script>
     <script src="certificates.js?v=1"></script>
     <script src="radar.js?v=1"></script>
+    <script src="brief.js?v=1"></script>
 </body>
 </html>
