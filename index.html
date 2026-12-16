@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taha Efe | J.A.R.V.I.S. Core Blue</title>
+
+    <meta name="description" content="Taha Efe Karabacak - Elektrik Elektronik Mühendisi Adayı & Yazılımcı. Kişisel portföy ve J.A.R.V.I.S. arayüzü.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tahaefekarabacak.com.tr/">
+    <meta property="og:title" content="Taha Efe | Dijital Portföy & Sistem Arayüzü">
+    <meta property="og:description" content="Taha Efe Karabacak'ın kişisel web paneli. Projeler, sistem donanımları ve mühendislik günlükleri.">
+    <meta property="og:image" content="https://www.tahaefekarabacak.com.tr/onizleme.jpg.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Taha Efe | Sistem Çevrimiçi">
+    <meta name="twitter:description" content="Elektrik Elektronik Mühendisi Adayı Taha Efe Karabacak'ın kişisel paneli.">
+    <meta name="twitter:image" content="https://www.tahaefekarabacak.com.tr/onizleme.jpg.png">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23080a0c'/%3E%3Ccircle cx='50' cy='50' r='42' stroke='%2300e5ff' stroke-width='5' fill='none' stroke-dasharray='8 4' opacity='0.9'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%2300e5ff' opacity='0.7'/%3E%3Ccircle cx='50' cy='50' r='28' fill='%23ffffff' opacity='0.5'/%3E%3Cpolygon points='25,32 75,32 70,45 56,45 54,78 46,78 44,45 30,45' fill='%23000000' stroke='%2300e5ff' stroke-width='1.5'/%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="css/jarvis-core.css?v=4">
+    <link rel="stylesheet" href="mobil.css?v=4">
+</head>
+<body>
+
+    <!-- AÇILIŞ EKRANI (BOOT SCREEN) -->
+    <div id="boot-screen" role="status" aria-live="polite">
+        <div class="boot-logo">J.A.R.V.I.S.</div>
+        <div class="boot-loader-container"><div class="boot-bar" id="boot-bar-fill"></div></div>
+        <div class="boot-log" id="boot-log">Initializing...</div>
+        <div class="boot-skip" id="boot-skip-hint">[ GEÇMEK İÇİN TIKLA ]</div>
+    </div>
+
+    <!-- ÖZEL İMLEÇ & PARÇACIK AĞI -->
+    <div id="custom-cursor" aria-hidden="true"></div>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- ATMOSFERİK HUD ÇERÇEVESİ -->
+    <div class="scanline" aria-hidden="true"></div>
+    <div class="corner-bracket top-left" aria-hidden="true"></div>
+    <div class="corner-bracket top-right" aria-hidden="true"></div>
+    <div class="corner-bracket bottom-left" aria-hidden="true"></div>
+    <div class="corner-bracket bottom-right" aria-hidden="true"></div>
+
+    <!-- ÜST HUD KONTROL BARI (TR/EN, HUD/CLEAN MODE, HIZLI ERİŞİM LİNKLERİ) -->
+    <nav class="hud-top-bar" aria-label="J.A.R.V.I.S. Kontrol Paneli">
+        <div class="hud-bar-group">
+            <button type="button" id="lang-toggle-btn" class="hud-ctrl-btn" title="TR / EN">TR / EN</button>
+            <button type="button" id="mode-toggle-btn" class="hud-ctrl-btn" aria-pressed="false">◈ HUD MODU</button>
+            <button type="button" id="top-terminal-btn" class="hud-ctrl-btn" title="Terminal (Ctrl+K)">
+                <span>&gt;_</span>
+                <span id="top-terminal-label">TERMİNAL</span>
+            </button>
+        </div>
+
+        <span class="hud-bar-sep" aria-hidden="true"></span>
+
+        <!-- Hızlı Erişim Linkleri (URL'leri js/config.js dosyasından kolayca düzenleyebilirsiniz) -->
+        <div class="hud-bar-group">
+            <a data-link="github" href="https://github.com/thalesing" target="_blank" rel="noopener" class="hud-ctrl-btn icon-only" title="GitHub" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </a>
+            <a data-link="linkedin" href="https://www.linkedin.com/in/taha-efe-karabacak-4b1a4a389/" target="_blank" rel="noopener" class="hud-ctrl-btn icon-only" title="LinkedIn" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a data-link="blog" href="blog/" class="hud-ctrl-btn" title="Blog">BLOG</a>
+            <a id="top-cv-btn" href="cv/Taha_Efe_Karabacak_CV_TR.pdf" download class="hud-ctrl-btn primary-pill" title="CV İndir">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span id="top-cv-label">CV İNDİR</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- KÖŞE HUD TELEMETRİ OVERLAY -->
+    <div class="hud-overlay" aria-hidden="true">
+        <div class="hud-top-left">
+            <div class="hud-box">
+                <span class="hud-label" id="lbl-hud-time">SİSTEM SAATİ</span>
+                <span class="hud-value" id="hud-time">00:00:00</span>
+            </div>
+            <div class="hud-box">
+                <span class="hud-label" id="lbl-hud-date">TARİH</span>
+                <span class="hud-value" id="hud-date">YYYY-MM-DD</span>
+            </div>
+        </div>
+        <div class="hud-top-right">
+            <div class="hud-box">
+                <span class="hud-label" id="lbl-hud-location">KONUM</span>
+                <span class="hud-value">KARABUK, TR</span>
+            </div>
+            <div class="hud-box">
+                <span class="hud-label" id="lbl-hud-coords">KOORDİNAT</span>
+                <span class="hud-value">41.20°N, 32.62°E</span>
+            </div>
+            <div class="hud-box">
+                <span class="hud-label" id="lbl-hud-weather">HAVA DURUMU (CANLI)</span>
+                <span class="hud-value" id="hud-weather">BAĞLANIYOR...</span>
+            </div>
+        </div>
+        <div class="hud-bottom-left">
+            <div class="hud-box">
+                <span class="hud-label" id="lbl-hud-cpu">İŞLEMCİ YÜKÜ</span>
+                <span class="hud-value" id="hud-cpu">12%</span>
+            </div>
+            <div class="hud-box">
+                <span class="hud-label" id="lbl-hud-ram">BELLEK</span>
+                <span class="hud-value" id="hud-ram">4.2 GB / 32 GB</span>
+            </div>
+        </div>
+        <div class="hud-bottom-right">
+            <div class="radar-box">
+                <span class="hud-label" id="lbl-hud-radar">RADAR TARAMA</span>
+                <div class="radar-circle"><div class="radar-sweep"></div></div>
+            </div>
+            <div class="hud-box" style="margin-top:5px; text-align:right;">
+                <span class="hud-label" id="lbl-hud-net">AĞ DURUMU</span>
+                <span class="hud-value" style="color:#00ff88;"><span id="hud-net-status">ÇEVRİMİÇİ</span> <span class="blink">●</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANA İÇERİK KONTEYNERİ -->
+    <main class="container">
+
+        <!-- 3D HOLOGRAM & ARK REAKTÖRÜ -->
+        <div class="reactor-section" aria-hidden="true">
+            <div class="hologram-base"></div>
+            <div class="hologram-beam"></div>
+            <div class="arc-reactor">
+                <div class="core"></div>
+            </div>
+        </div>
+
+        <h1 class="hero-title" id="hero-system-title">SİSTEM J.A.R.V.I.S.</h1>
+        <h2 class="hero-name" id="hero-owner-name">TAHA EFE KARABACAK</h2>
+        <p class="hero-subtitle" id="hero-subtitle">Elektrik-Elektronik Mühendisliği | Karabük Üniversitesi</p>
+
+        <!-- KİMLİK & TEKNİK VERİ TABANI -->
+        <div class="cards-layout">
+            <section class="card tilt-card">
+                <h2 id="identity-title">🧬 Kimlik & Misyon</h2>
+                <p id="identity-p1" style="margin-bottom: 14px;">Merhaba, ben Taha Efe. Karabük Üniversitesi <strong>Elektrik-Elektronik Mühendisliği</strong> öğrencisiyim.</p>
+                <p id="identity-p2">Mühendislik disiplinini sanatsal vizyonla birleştiriyorum. Satranç tahtasındaki stratejik derinliği, elektronik devrelerin karmaşık dünyasına taşıyorum.</p>
+                <p id="identity-quote" style="margin-top: 14px; color: var(--muted-color); font-style: italic;">"Hedefim: Geleceğin teknolojilerini sadece kullanmak değil, bizzat inşa etmek."</p>
+            </section>
+
+            <section class="card tilt-card">
+                <h2 id="techdb-title">📂 Teknik Veri Tabanı</h2>
+                <p id="techdb-hint" style="font-size: 0.8em; color: var(--muted-color); margin-bottom: 14px;">(Detaylı analiz için modüllere tıklayınız)</p>
+                <div class="specs-grid">
+                    <button type="button" class="spec-item" onclick="detayGoster('misyon')">
+                        <span class="spec-icon">🚀</span>
+                        <div class="spec-info">
+                            <span class="spec-label" id="spec-lbl-misyon">Ana Direktif</span>
+                            <span class="spec-value" id="spec-val-misyon">Vizyon & Misyon</span>
+                        </div>
+                    </button>
+                    <button type="button" class="spec-item" onclick="detayGoster('egitim')">
+                        <span class="spec-icon">🎓</span>
+                        <div class="spec-info">
+                            <span class="spec-label" id="spec-lbl-egitim">Mimari / Bölüm</span>
+                            <span class="spec-value" id="spec-val-egitim">Elektrik-Elektronik</span>
+                        </div>
+                    </button>
+                    <button type="button" class="spec-item" onclick="detayGoster('dil')">
+                        <span class="spec-icon">🌐</span>
+                        <div class="spec-info">
+                            <span class="spec-label" id="spec-lbl-dil">İletişim</span>
+                            <span class="spec-value" id="spec-val-dil">%100 İngilizce</span>
+                        </div>
+                    </button>
+                    <button type="button" class="spec-item" onclick="detayGoster('strateji')">
+                        <span class="spec-icon">🏆</span>
+                        <div class="spec-info">
+                            <span class="spec-label" id="spec-lbl-strateji">Algoritma</span>
+                            <span class="spec-value" id="spec-val-strateji">14x Madalya</span>
+                        </div>
+                    </button>
+                    <button type="button" class="spec-item" onclick="detayGoster('takim')">
+                        <span class="spec-icon">🛡️</span>
+                        <div class="spec-info">
+                            <span class="spec-label" id="spec-lbl-takim">Sadakat</span>
+                            <span class="spec-value" id="spec-val-takim">Fenerbahçe SK</span>
+                        </div>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- AKADEMİK VERİ KARTI -->
+        <section class="card tilt-card academic-card">
+            <div class="academic-head">
+                <div style="text-align: left;">
+                    <h2 id="academic-title" style="border:none; padding-bottom:4px; margin-bottom:4px;">🎓 Akademik Veri</h2>
+                    <h3 class="academic-uni" id="academic-uni">Karabük Üniversitesi</h3>
+                    <p class="academic-dept" id="academic-dept">Elektrik-Elektronik Müh. (%100 İngilizce)</p>
+                </div>
+                <button type="button" onclick="egitimDetay()" id="btn-detay" class="detail-toggle-btn">▼ DETAY</button>
+            </div>
+            <div id="gizli-detay" class="academic-protocol-box">
+                <strong class="protocol-accent" id="ac-proto-head">&gt; J.A.R.V.I.S. ACADEMIC PROTOCOL v2.5</strong><br>
+                <strong class="protocol-accent" id="ac-status-lbl">&gt; DURUM:</strong> <span id="ac-status-val">AKTİF VERİ TOPLAMA...</span><br><br>
+                <strong id="ac-node-lbl">[KONUM DÜĞÜMÜ]:</strong> <span id="ac-node-val">Karabük Üniversitesi Üssü.</span><br>
+                <strong id="ac-dir-lbl">[ANA DİREKTİF]:</strong> <span id="ac-dir-val">Elektrik-Elektronik Mühendisliği.</span><br>
+                <strong id="ac-lang-lbl">[DİL PARAMETRESİ]:</strong> <span id="ac-lang-val">%100 İngilizce Entegrasyonu.</span><br>
+                <strong id="ac-team-lbl">[MÜHENDİSLİK TAKIMI]:</strong> <span id="ac-team-val">Deep Dive Dynamics — Elektronik Birim Üyesi (TEKNOFEST).</span><br><br>
+                <strong class="protocol-accent" id="ac-an-lbl">&gt; SİSTEM ANALİZİ:</strong><br>
+                <span id="ac-an-body">Efendim, şu anda temel veri toplama ve donanım entegrasyonu aşamasındayım. Eğitim modülü, küresel mühendislik standartlarına erişim için %100 İngilizce olarak kodlanmıştır.</span>
+            </div>
+        </section>
+
+        <!-- YETENEK KALİBRASYONU (MODERNİZE — js/skills-data.js) -->
+        <section class="card tilt-card skills-card">
+            <h2 id="skills-title">Yetenek Kalibrasyonu (Mark III)</h2>
+            <p class="skills-subtitle" id="skills-subtitle">Seviye sınıflandırması ve aktif geliştirme araç seti</p>
+            <div id="skills-list"></div>
+        </section>
+
+        <!-- PROJE VERİ TABANI (KATEGORİ FİLTRESİ & MODÜLER VERİ — js/projects-data.js) -->
+        <div class="section-title"><span id="projects-section-title">◈ &nbsp; PROJE VERİ TABANI &nbsp; ◈</span></div>
+        <div class="project-filters" id="project-filters" role="tablist" aria-label="Proje kategorileri"></div>
+        <div class="project-grid" id="project-grid"></div>
+
+        <!-- SİSTEM ANALİZİ BUTONU -->
+        <button type="button" onclick="sistemKontrol()" class="stark-button" id="btn-diagnostic">SİSTEM ANALİZİ</button>
+
+        <!-- SECURE COMM-LINK (E-POSTA + HIZLI LİNKLER + İLETİŞİM FORMU) -->
+        <section class="comm-link-wrapper" id="comm-link-section">
+            <div class="comm-label" id="comm-label">SECURE COMM-LINK</div>
+
+            <button type="button" id="email-btn" class="jarvis-btn">
+                <span id="btn-text">tahakarabacak7842@gmail.com</span>
+                <div class="btn-glare"></div>
+            </button>
+            <p class="comm-hint" id="comm-hint">E-postayı kopyalamak için tıklayın veya doğrudan şifreli mesaj gönderin</p>
+
+            <!-- Hızlı Erişim Kanalları (Linkleri js/config.js içinden güncelleyebilirsiniz) -->
+            <div class="quick-access-row">
+                <a data-link="github" href="https://github.com/thalesing" target="_blank" rel="noopener" class="quick-link-btn">⌘ GitHub</a>
+                <a data-link="linkedin" href="https://www.linkedin.com/in/taha-efe-karabacak-4b1a4a389/" target="_blank" rel="noopener" class="quick-link-btn">in LinkedIn</a>
+                <a data-link="blog" href="blog/" class="quick-link-btn">✎ Blog</a>
+                <a id="comm-cv-btn" href="cv/Taha_Efe_Karabacak_CV_TR.pdf" download class="quick-link-btn cv-highlight">📄 CV İndir (TR / PDF)</a>
+            </div>
+
+            <!-- Web3Forms / Formspree Hazır İletişim Formu -->
+            <div class="comm-form-card">
+                <h3 class="comm-form-title" id="comm-form-title">ŞİFRELİ MESAJ İLETİMİ</h3>
+                <form id="comm-form" novalidate>
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="cf-name" id="lbl-cf-name">AD / ÇAĞRI İŞARETİ</label>
+                            <input type="text" id="cf-name" name="name" required autocomplete="name" placeholder="Adınız Soyadınız">
+                        </div>
+                        <div class="form-field">
+                            <label for="cf-email" id="lbl-cf-email">E-POSTA ADRESİ</label>
+                            <input type="email" id="cf-email" name="email" required autocomplete="email" placeholder="ornek@eposta.com">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="cf-message" id="lbl-cf-message">MESAJ İÇERİĞİ</label>
+                        <textarea id="cf-message" name="message" required placeholder="Proje, iş birliği veya merhaba demek için yazın..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="transmit-btn" id="cf-submit-btn">TRANSMIT</button>
+                    </div>
+                    <div id="comm-toast" class="hud-toast" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- FOOTER & GİZLİ PROTOKOL (NEHİR İÇİN) -->
+        <footer>
+            <p id="footer-copy">J.A.R.V.I.S. Arayüzü Mark XIX (Classic Blue) | © 2026</p>
+            <div class="secret-protocol" id="secret-protocol" title="Gizli Protokol">
+                <span class="heart-icon">❤️</span>
+                <span class="hidden-message" id="secret-nehir-msg">Nehir, sen benim gerçek güç kaynağımsın.</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- SİSTEM UYARI / TEKNİK VERİ MODALI (TYPEWRITER) -->
+    <div id="jarvis-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <h2 class="modal-header">⚠️ SYSTEM ALERT</h2>
+            <div id="typewriter-text" class="modal-text"></div>
+            <button type="button" onclick="closeModal()" id="btn-modal-ack" class="stark-button" style="margin-top: 20px; width: auto;">ONAYLA</button>
+        </div>
+    </div>
+
+    <!-- PROJE HUD DETAY MODALI -->
+    <div id="project-detail-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content project-modal-content">
+            <div class="pm-top">
+                <div class="pm-title-wrap">
+                    <span class="pm-icon" id="pm-icon">🤖</span>
+                    <div>
+                        <h2 class="pm-title" id="pm-title">Proje Adı</h2>
+                        <div class="pm-meta" id="pm-meta">// BUILD</div>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-x" onclick="closeProjectModal()" aria-label="Kapat">&times;</button>
+            </div>
+
+            <div class="pm-section">
+                <div class="pm-section-label" id="pm-lbl-overview">PROJE ÖZETİ</div>
+                <p class="pm-summary" id="pm-summary"></p>
+            </div>
+
+            <div class="pm-section">
+                <div class="pm-section-label" id="pm-lbl-tech">KULLANILAN TEKNOLOJİLER</div>
+                <div class="project-tags" id="pm-tech-tags" style="margin-bottom:0;"></div>
+            </div>
+
+            <div class="pm-two-col">
+                <div class="pm-box">
+                    <div class="pm-section-label" id="pm-lbl-challenge">TEKNİK ZORLUK</div>
+                    <p id="pm-challenge"></p>
+                </div>
+                <div class="pm-box">
+                    <div class="pm-section-label" id="pm-lbl-solution">MÜHENDİSLİK ÇÖZÜMÜ</div>
+                    <p id="pm-solution"></p>
+                </div>
+            </div>
+
+            <div class="pm-actions">
+                <a id="pm-github-btn" href="#" target="_blank" rel="noopener" class="pm-action-btn">⌘ GITHUB REPO</a>
+                <a id="pm-demo-btn" href="#" target="_blank" rel="noopener" class="pm-action-btn primary">↗ CANLI DEMO</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- İNTERAKTİF J.A.R.V.I.S. MİNİ CLI TERMİNALİ -->
+    <button type="button" id="terminal-fab" class="terminal-fab" aria-expanded="false" aria-controls="jarvis-terminal">
+        <span>&gt;_ J.A.R.V.I.S. CLI</span>
+        <kbd>Ctrl+K</kbd>
+    </button>
+
+    <aside id="jarvis-terminal" class="jarvis-terminal" aria-hidden="true" aria-label="J.A.R.V.I.S. Komut Terminali">
+        <div class="terminal-header">
+            <div class="terminal-dots">
+                <span class="term-dot"></span>
+                <span id="terminal-title">J.A.R.V.I.S. CLI // v3.0</span>
+            </div>
+            <button type="button" id="terminal-close-btn" class="terminal-close" aria-label="Kapat">&times;</button>
+        </div>
+        <div id="terminal-output" class="terminal-output" aria-live="polite"></div>
+        <div id="terminal-chips" class="terminal-chips" aria-label="Hızlı komutlar"></div>
+        <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+            <span class="term-prompt">$</span>
+            <input type="text" id="terminal-input" placeholder="Komut yazın... (örn: help)" spellcheck="false" autocomplete="off">
+            <button type="submit" class="terminal-run-btn">RUN</button>
+        </form>
+    </aside>
+
+    <!-- MODÜLER SCRIPT YÜKLEME SIRASI -->
+    <script src="js/config.js?v=4"></script>
+    <script src="js/i18n.js?v=4"></script>
+    <script src="js/skills-data.js?v=4"></script>
+    <script src="js/projects-data.js?v=4"></script>
+    <script src="js/weather.js?v=4"></script>
+    <script src="js/terminal.js?v=4"></script>
+    <script src="js/app.js?v=4"></script>
+</body>
+</html>
