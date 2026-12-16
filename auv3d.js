@@ -1207,26 +1207,26 @@
             propellers.push({ mesh: propGroup, dir: spinDir });
             wrapper.add(core);
 
-            // Şasiye bağlanan temiz CNC montaj braketi & cıvatalar
+            // Şasiye bağlanan temiz CNC montaj braketi & cıvatalar (orta alüminyum gusset hizasında)
             const bracketArm = new THREE.Mesh(
-                new THREE.BoxGeometry(0.24, 0.055, 0.12),
+                new THREE.BoxGeometry(0.25, 0.055, 0.12),
                 mats.darkAlum
             );
-            bracketArm.position.set(-side * 0.27, 0.03, -0.02);
+            bracketArm.position.set(-side * 0.275, 0.01, -0.01);
             wrapper.add(bracketArm);
 
             const clampPlate = new THREE.Mesh(
                 new THREE.BoxGeometry(0.04, 0.12, 0.14),
                 mats.brushedSilver
             );
-            clampPlate.position.set(-side * 0.38, 0.03, -0.02);
+            clampPlate.position.set(-side * 0.39, 0.01, -0.01);
             wrapper.add(clampPlate);
 
             const bGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.02, 8);
             [-0.035, 0.035].forEach((by) => {
                 const b = new THREE.Mesh(bGeo, mats.stainlessBolt);
                 b.rotation.z = Math.PI / 2;
-                b.position.set(-side * 0.405, 0.03 + by, -0.02);
+                b.position.set(-side * 0.415, 0.01 + by, -0.01);
                 wrapper.add(b);
             });
 
@@ -1685,10 +1685,10 @@
                 wingsGroup.add(vt);
             });
 
-            // 1 Adet İnce Duvarlı Açık Yatay İtici (Kanadın altında, arka-orta hizada simetrik)
+            // 1 Adet İnce Duvarlı Açık Yatay İtici (G350 — ön ve arka dikey itici konilerinin tam orta hizasında)
             const ht = createNazliHorizontalThruster(side, side);
-            ht.position.set(side * 0.75, -0.27, -0.34);
-            wingsGroup.add(ht);
+            ht.position.set(side * 0.76, -0.3, 0.01);
+            registerPart(ht, "physical", [side * 0.44, -0.14, 0], true);
         });
         registerPart(wingsGroup, "physical", [0, 0.22, 0], true);
 
