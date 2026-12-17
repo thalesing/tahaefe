@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>404 | Sinyal Kayboldu — Taha Efe Karabacak</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23080a0c'/%3E%3Ccircle cx='50' cy='50' r='42' stroke='%2300e5ff' stroke-width='5' fill='none' stroke-dasharray='8 4' opacity='0.9'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%2300e5ff' opacity='0.7'/%3E%3Ccircle cx='50' cy='50' r='28' fill='%23ffffff' opacity='0.5'/%3E%3Cpolygon points='25,32 75,32 70,45 56,45 54,78 46,78 44,45 30,45' fill='%23000000' stroke='%2300e5ff' stroke-width='1.5'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --primary-color: #00bfff;
+            --primary-soft: rgba(0, 191, 255, 0.14);
+            --primary-border: rgba(0, 191, 255, 0.3);
+            --bg-color: #080a0c;
+            --card-bg: rgba(16, 22, 30, 0.9);
+            --card-bg-alt: rgba(11, 16, 23, 0.94);
+            --text-color: #c9d1d9;
+            --text-strong: #f0f6fc;
+            --muted-color: #8b949e;
+            --warn-color: #ffaa00;
+            --success-color: #00ff88;
+            --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+            --font-mono: 'Courier New', Consolas, monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-sans);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            position: relative;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 50% 35%, rgba(0, 191, 255, 0.11), transparent 58%),
+                linear-gradient(rgba(0, 191, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 191, 255, 0.045) 1px, transparent 1px);
+            background-size: 100% 100%, 44px 44px, 44px 44px;
+            background-position: center;
+        }
+
+        /* Hafif HUD Tarama Çizgisi */
+        .hud-scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to bottom, transparent, var(--primary-color), transparent);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 2;
+            animation: hudScan 7s linear infinite;
+        }
+
+        /* 4 Köşe HUD Çerçevesi */
+        .corner {
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary-color);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .c-tl { top: 18px; left: 18px; border-right: none; border-bottom: none; }
+        .c-tr { top: 18px; right: 18px; border-left: none; border-bottom: none; }
+        .c-bl { bottom: 18px; left: 18px; border-right: none; border-top: none; }
+        .c-br { bottom: 18px; right: 18px; border-left: none; border-top: none; }
+
+        /* Sağ Üst Dil Anahtarı */
+        .lang-bar {
+            position: fixed;
+            top: 22px;
+            right: 24px;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            border: 1px solid var(--primary-border);
+            background: rgba(8, 12, 18, 0.88);
+            backdrop-filter: blur(8px);
+            overflow: hidden;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted-color);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 7px 12px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .lang-btn.active {
+            background: var(--primary-color);
+            color: #080a0c;
+        }
+
+        /* Merkez Telemetri Kartı */
+        .telemetry-card {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-bg);
+            border: 1px solid var(--primary-border);
+            border-radius: 16px;
+            padding: 36px 32px 30px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 36px rgba(0, 191, 255, 0.14);
+            overflow: hidden;
+        }
+
+        .telemetry-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+
+        /* Üst Durum Etiketi */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(255, 170, 0, 0.09);
+            border: 1px solid rgba(255, 170, 0, 0.38);
+            color: var(--warn-color);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--warn-color);
+            box-shadow: 0 0 8px var(--warn-color);
+            animation: statusBlink 1.5s ease-in-out infinite;
+        }
+
+        /* 404 Ana Kod */
+        .code-404 {
+            margin: 0;
+            font-family: var(--font-mono);
+            font-size: clamp(4.2rem, 14vw, 6.8rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 6px;
+            color: var(--primary-color);
+            text-shadow: 0 0 24px rgba(0, 191, 255, 0.55), 0 0 48px rgba(0, 191, 255, 0.22);
+        }
+
+        .subtitle {
+            margin: 12px 0 8px;
+            color: var(--text-strong);
+            font-size: 1.18rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .description {
+            margin: 0 auto 22px;
+            max-width: 460px;
+            color: var(--muted-color);
+            font-size: 0.94rem;
+            line-height: 1.6;
+        }
+
+        /* Güvenli Hata Telemetri Kutusu */
+        .readout-box {
+            background: var(--card-bg-alt);
+            border: 1px solid rgba(0, 191, 255, 0.22);
+            border-left: 3px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 13px 16px;
+            margin-bottom: 24px;
+            text-align: left;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .readout-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .readout-key {
+            color: var(--primary-color);
+            font-weight: 700;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+            min-width: 72px;
+        }
+
+        .readout-val {
+            color: var(--text-strong);
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .readout-val.code-err {
+            color: var(--warn-color);
+            font-weight: 700;
+        }
+
+        /* Hızlı Dönüş Butonları */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid var(--primary-border);
+            background: rgba(0, 191, 255, 0.08);
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .btn:hover {
+            background: rgba(0, 191, 255, 0.2);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 18px rgba(0, 191, 255, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #080a0c;
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: #29cbff;
+            color: #080a0c;
+            box-shadow: 0 0 26px rgba(0, 191, 255, 0.6);
+        }
+
+        /* İkincil Önceki Sayfa Linki */
+        .back-wrap {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(0, 191, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--muted-color);
+        }
+
+        .back-link {
+            background: none;
+            border: none;
+            padding: 2px 0;
+            color: var(--muted-color);
+            font-family: var(--font-mono);
+            font-size: inherit;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Clean Mode Uyumu */
+        body.clean-mode {
+            --primary-color: #38bdf8;
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --card-bg-alt: #0d1117;
+            background-image: none;
+        }
+
+        body.clean-mode .hud-scanline,
+        body.clean-mode .corner {
+            display: none;
+        }
+
+        body.clean-mode .telemetry-card {
+            border-color: #30363d;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+            backdrop-filter: none;
+        }
+
+        body.clean-mode .code-404 {
+            text-shadow: none;
+        }
+
+        @keyframes hudScan {
+            0% { transform: translateY(-10vh); }
+            100% { transform: translateY(110vh); }
+        }
+
+        @keyframes statusBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hud-scanline,
+            .status-dot {
+                animation: none !important;
+            }
+            .btn {
+                transition: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 68px 14px 24px;
+            }
+
+            .lang-bar {
+                top: 14px;
+                right: 14px;
+            }
+
+            .corner {
+                width: 14px;
+                height: 14px;
+                border-width: 1px;
+            }
+            .c-tl { top: 8px; left: 8px; }
+            .c-tr { top: 8px; right: 8px; }
+            .c-bl { bottom: 8px; left: 8px; }
+            .c-br { bottom: 8px; right: 8px; }
+
+            .telemetry-card {
+                padding: 26px 18px 22px;
+                backdrop-filter: none;
+            }
+
+            .subtitle {
+                font-size: 1.04rem;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .back-wrap {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hud-scanline" aria-hidden="true"></div>
+    <div class="corner c-tl" aria-hidden="true"></div>
+    <div class="corner c-tr" aria-hidden="true"></div>
+    <div class="corner c-bl" aria-hidden="true"></div>
+    <div class="corner c-br" aria-hidden="true"></div>
+
+    <div class="lang-bar" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" id="btn-lang-tr" data-lang="tr">TR</button>
+        <button type="button" class="lang-btn" id="btn-lang-en" data-lang="en">EN</button>
+    </div>
+
+    <main class="telemetry-card" role="main">
+        <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="lbl-status">SİNYAL KAYBOLDU // 404</span>
+        </div>
+
+        <h1 class="code-404">404</h1>
+        <p class="subtitle" id="lbl-subtitle">Koordinat Bulunamadı</p>
+        <p class="description" id="lbl-desc">Aranan koordinata ulaşılamadı veya sayfa taşınmış olabilir.</p>
+
+        <div class="readout-box" aria-label="Telemetry Readout">
+            <div class="readout-row">
+                <span class="readout-key" id="lbl-key-status">DURUM</span>
+                <span class="readout-val code-err">ERR_HTTP_404</span>
+            </div>
+            <div class="readout-row">
+                <span class="readout-key" id="lbl-key-path">YOL</span>
+                <span class="readout-val" id="readout-path">/</span>
+            </div>
+            <div class="readout-row">
+                <span class="readout-key" id="lbl-key-node">DÜĞÜM</span>
+                <span class="readout-val">KARABUK // 41.20°N, 32.62°E</span>
+            </div>
+        </div>
+
+        <nav class="actions" aria-label="Hızlı Dönüş">
+            <a href="/" class="btn btn-primary" id="btn-home">⌂ Ana Sayfa</a>
+            <a href="/#projects-section-title" class="btn" id="btn-projects">◈ Projeler</a>
+            <a href="/cv/Taha_Efe_Karabacak_CV_TR.pdf?v=2" class="btn" id="btn-cv" target="_blank" rel="noopener">📄 CV Görüntüle</a>
+        </nav>
+
+        <div class="back-wrap">
+            <button type="button" class="back-link" id="btn-back">← Önceki Sayfaya Dön</button>
+            <span>J.A.R.V.I.S. CORE BLUE // MARK XIX</span>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            var LANG_KEY = "jarvis_lang_v1";
+            var MODE_KEY = "jarvis_mode_v1";
+
+            var COPY = {
+                tr: {
+                    title: "404 | Sinyal Kayboldu — Taha Efe Karabacak",
+                    status: "SİNYAL KAYBOLDU // 404",
+                    subtitle: "Koordinat Bulunamadı",
+                    desc: "Aranan koordinata ulaşılamadı veya sayfa taşınmış olabilir.",
+                    keyStatus: "DURUM",
+                    keyPath: "YOL",
+                    keyNode: "DÜĞÜM",
+                    home: "⌂ Ana Sayfa",
+                    projects: "◈ Projeler",
+                    cvText: "📄 CV Görüntüle (TR)",
+                    cvHref: "/cv/Taha_Efe_Karabacak_CV_TR.pdf?v=2",
+                    back: "← Önceki Sayfaya Dön"
+                },
+                en: {
+                    title: "404 | Signal Lost — Taha Efe Karabacak",
+                    status: "SIGNAL LOST // 404",
+                    subtitle: "Coordinate Not Found",
+                    desc: "The requested coordinate could not be reached or the page may have been moved.",
+                    keyStatus: "STATUS",
+                    keyPath: "PATH",
+                    keyNode: "NODE",
+                    home: "⌂ Home",
+                    projects: "◈ Projects",
+                    cvText: "📄 View CV (EN)",
+                    cvHref: "/cv/Taha_Efe_Karabacak_CV_EN.pdf?v=2",
+                    back: "← Go Back"
+                }
+            };
+
+            function readStorage(key) {
+                try {
+                    return localStorage.getItem(key);
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function writeStorage(key, val) {
+                try {
+                    localStorage.setItem(key, val);
+                } catch (e) {}
+            }
+
+            // Ana sitedeki Clean Mode tercihi varsa uyumlu göster
+            if (readStorage(MODE_KEY) === "clean") {
+                document.body.classList.add("clean-mode");
+            }
+
+            // Hatalı yolu XSS riskine karşı yalnızca textContent ile yazdır
+            var pathEl = document.getElementById("readout-path");
+            if (pathEl) {
+                pathEl.textContent = window.location.pathname || "/";
+            }
+
+            var currentLang = readStorage(LANG_KEY) === "en" ? "en" : "tr";
+
+            function applyLang(lang) {
+                currentLang = lang === "en" ? "en" : "tr";
+                var d = COPY[currentLang];
+
+                document.documentElement.lang = currentLang;
+                document.title = d.title;
+
+                document.getElementById("lbl-status").textContent = d.status;
+                document.getElementById("lbl-subtitle").textContent = d.subtitle;
+                document.getElementById("lbl-desc").textContent = d.desc;
+                document.getElementById("lbl-key-status").textContent = d.keyStatus;
+                document.getElementById("lbl-key-path").textContent = d.keyPath;
+                document.getElementById("lbl-key-node").textContent = d.keyNode;
+                document.getElementById("btn-home").textContent = d.home;
+                document.getElementById("btn-projects").textContent = d.projects;
+
+                var cvBtn = document.getElementById("btn-cv");
+                cvBtn.textContent = d.cvText;
+                cvBtn.setAttribute("href", d.cvHref);
+
+                document.getElementById("btn-back").textContent = d.back;
+
+                document.getElementById("btn-lang-tr").classList.toggle("active", currentLang === "tr");
+                document.getElementById("btn-lang-en").classList.toggle("active", currentLang === "en");
+            }
+
+            document.getElementById("btn-lang-tr").addEventListener("click", function () {
+                writeStorage(LANG_KEY, "tr");
+                applyLang("tr");
+            });
+
+            document.getElementById("btn-lang-en").addEventListener("click", function () {
+                writeStorage(LANG_KEY, "en");
+                applyLang("en");
+            });
+
+            document.getElementById("btn-back").addEventListener("click", function () {
+                if (window.history.length > 1 && document.referrer) {
+                    window.history.back();
+                } else {
+                    window.location.href = "/";
+                }
+            });
+
+            applyLang(currentLang);
+        })();
+    </script>
+</body>
+</html>
