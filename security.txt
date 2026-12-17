@@ -1,5 +1,0 @@
-Contact: mailto:tahakarabacak7842@gmail.com
-Expires: 2027-12-01T00:00:00.000Z
-Preferred-Languages: tr, en
-Canonical: https://tahaefekarabacak.com.tr/.well-known/security.txt
-Canonical: https://www.tahaefekarabacak.com.tr/.well-known/security.txt
