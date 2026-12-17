@@ -75,13 +75,21 @@ window.JARVIS_PROJECTS_DATA = [
             en: "Hardware architecture, component trade-off analysis, power distribution topology, ESC/thruster & sensor integration, and verification testing developed as an Electronics Unit member of the Deep Dive Dynamics TEKNOFEST team."
         },
         techStack: ["C / C++", "Proteus", "Embedded Systems", "Power Distribution", "ESC / Sensors", "Hardware Testing"],
+        challengeTitle: {
+            tr: "DONANIM & AR-GE SÜREÇLERİ",
+            en: "HARDWARE & R&D PROCESSES"
+        },
         challenge: {
-            tr: "Yüksek akım çeken iticiler (thruster) ile hassas mikrodenetleyici ve sensör hatları arasında elektriksel gürültüyü önlemek ve kısıtlı sızdırmaz gövde hacminde güvenli termal/güç bütçesi sağlamak.",
-            en: "Isolating sensitive microcontroller and sensor buses from high-current thruster switching noise while maintaining a safe thermal and power budget inside a compact waterproof hull."
+            tr: "Elektronik donanım ve bileşenler üzerine kapsamlı araştırma, komponent/piyasa analizi ve üretim süreçlerini yürütüyorum.",
+            en: "Conducting comprehensive research, component/market analysis, and production processes for electronic hardware and subsystems."
+        },
+        solutionTitle: {
+            tr: "SİSTEM TASARIMI & TEST",
+            en: "SYSTEM DESIGN & TESTING"
         },
         solution: {
-            tr: "Ayrık güç regülasyonu ve koruma katmanları planlandı, Proteus üzerinde ön devre doğrulamaları yapıldı ve kademeli tezgâh (bench) test prosedürleri ile donanım güvenilirliği artırıldı.",
-            en: "Designed isolated power regulation and protection stages, validated sub-circuits in Proteus, and established staged bench-test verification checklists before hull integration."
+            tr: "TEKNOFEST ve RoboSub yarışmaları hazırlıkları kapsamında; takımın sistem tasarımı, donanım entegrasyonu ve test aşamalarında aktif görev alıyorum.",
+            en: "Actively contributing to system design, hardware integration, and testing phases in preparation for TEKNOFEST and RoboSub competitions."
         },
         githubUrl: "", // Gizli/Takım Ar-Ge reposu — halka açık olduğunda URL ekleyin
         demoUrl: ""

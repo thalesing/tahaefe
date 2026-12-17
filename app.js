@@ -467,10 +467,12 @@
             .map((t) => `<span class="tag">${esc(t)}</span>`)
             .join("");
 
-        document.getElementById("pm-lbl-challenge").textContent = m.challenge;
+        document.getElementById("pm-lbl-challenge").textContent =
+            (project.challengeTitle && project.challengeTitle[currentLang]) || m.challenge;
         document.getElementById("pm-challenge").textContent = project.challenge[currentLang];
 
-        document.getElementById("pm-lbl-solution").textContent = m.solution;
+        document.getElementById("pm-lbl-solution").textContent =
+            (project.solutionTitle && project.solutionTitle[currentLang]) || m.solution;
         document.getElementById("pm-solution").textContent = project.solution[currentLang];
 
         const ghBtn = document.getElementById("pm-github-btn");
