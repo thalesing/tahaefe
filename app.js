@@ -347,7 +347,6 @@
                                 <span class="sb-name">${esc(s.name[currentLang])}</span>
                                 <span class="skill-level-badge level-${esc(s.level)}" title="${esc(badgeTip)}">${esc(badgeText)}</span>
                             </div>
-                            <span class="sb-val">${s.percent}%</span>
                         </div>
                         <div class="sb-track">
                             <div class="sb-fill" style="width: ${s.percent}%;"></div>
