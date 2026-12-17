@@ -104,7 +104,7 @@
                 (window.JARVIS_SKILLS_DATA || []).forEach((s) => {
                     const tier = dict.skills.levels[s.level] || s.level.toUpperCase();
                     appendLine(
-                        `<span class="term-accent">[${esc(tier)}]</span> ${esc(s.name[lang])} <span class="term-muted">(${s.percent}%) — ${esc(s.tools.slice(0, 4).join(", "))}</span>`,
+                        `<span class="term-accent">[${esc(tier)}]</span> ${esc(s.name[lang])} <span class="term-muted">— ${esc(s.tools.slice(0, 4).join(", "))}</span>`,
                         "term-info"
                     );
                 });

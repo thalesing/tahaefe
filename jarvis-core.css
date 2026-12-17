@@ -711,11 +711,7 @@ body.clicking #custom-cursor {
 }
 
 .sb-val {
-    color: var(--primary-color);
-    font-weight: bold;
-    font-family: var(--font-mono);
-    font-size: 0.9em;
-    text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+    display: none !important;
 }
 
 .sb-track {
