@@ -22,13 +22,6 @@ const BYPASS_LOCK = false;
     // Birliktelik başlangıç tarihi (Türkiye Saati UTC+03:00 — süresiz aktif)
     const ANNIVERSARY_START = new Date("2025-12-28T00:00:00+03:00").getTime();
 
-    // Hatalı şifre denemelerinde dönecek tatlı uyarılar
-    const WRONG_PASS_HINTS = [
-        "Hmm, kasa bu kelimeyle açılmadı... İpucu: Yıldızlar ne yapar? ✨",
-        "Çok yaklaştın ama kilit hâlâ gülümsüyor... 5 harfli, ışık saçan bir kelime 🌟",
-        "Leo (Fırfır) bile şifreyi tahmin etti 🐾 İpucu: 'P' ile başlıyor..."
-    ];
-
     // FOTOĞRAF VE ÇİZGİ ROMAN PANELLERİ BURADAN DÜZENLENECEK
     // Gerçek dosyalar: `28aralik/assets/foto1.jpg` .. `foto4.jpg`
     // Netlify'da hem `/28aralik` hem `/28aralik/` için kök-göreli `/28aralik/assets/...`,
@@ -148,7 +141,6 @@ Seni çok seviyorum sevgilim. İyi ki hayatımdasın, iyi ki benimlesin.
     // DURUM DEĞİŞKENLERİ
     // =========================================================================
     let isUnlocked = false;
-    let wrongAttempts = 0;
     let letterStarted = false;
     let letterFinished = false;
     let letterTimer = null;
@@ -473,9 +465,7 @@ Seni çok seviyorum sevgilim. İyi ki hayatımdasın, iyi ki benimlesin.
                 input.blur();
                 openVault(false);
             } else {
-                const msg = WRONG_PASS_HINTS[wrongAttempts % WRONG_PASS_HINTS.length];
-                wrongAttempts++;
-                if (feedback) feedback.textContent = msg;
+                if (feedback) feedback.textContent = "Hatalı şifre, tekrar dene.";
                 if (card) {
                     card.classList.remove("shake");
                     void card.offsetWidth;
