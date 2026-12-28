@@ -1,0 +1,18 @@
+# ==============================================================================
+# Netlify HTTP Security Headers — tahaefekarabacak.com.tr
+# ==============================================================================
+# Not: Content-Security-Policy-Report-Only gozlem (audit) modundadir.
+# Tarayici DevTools Console uzerinde ihlal gorulmedigi dogrulandiktan sonra
+# baslik adini "Content-Security-Policy" yaparak zorlayici (enforcing) moda gecebilirsiniz.
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.open-meteo.com https://esm.sh https://cdn.jsdelivr.net https://api.github.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Content-Type-Options: nosniff

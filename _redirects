@@ -1,0 +1,15 @@
+# ==============================================================================
+# Netlify Redirects — tahaefekarabacak.com.tr
+# ==============================================================================
+# Ana dizin (/) kisisel portfoy (index.html), yil donumu sayfasi /28aralik/ altindadir.
+# Turkce karakter ("ı") ve buyuk harf yazimlarini otomatik /28aralik/ rotasina yonlendirir.
+
+/28aralık        /28aralik/        301!
+/28aralık/*      /28aralik/:splat  301!
+/28aral%C4%B1k   /28aralik/        301!
+/28aral%C4%B1k/* /28aralik/:splat  301!
+/28ARALIK        /28aralik/        301!
+/28ARALIK/*      /28aralik/:splat  301!
+/28ARALIK/       /28aralik/        301!
+/28ARALİK        /28aralik/        301!
+/28ARALİK/*      /28aralik/:splat  301!

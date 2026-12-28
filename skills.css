@@ -1,0 +1,323 @@
+/* ==========================================================================
+   J.A.R.V.I.S. Core Blue — Teknik Envanter & Yetkinlik Rozetleri (skills.css)
+   Yüzdelik bar olmadan, 2x2 kategorize HUD rozet ızgarası + kategori filtresi.
+   HUD Mode, Clean Mode ve mobil/dokunmatik görünümle %100 uyumludur.
+   ========================================================================== */
+
+#skills-matrix-section {
+    margin-top: 28px;
+    text-align: left;
+    position: relative;
+}
+
+.sm-shell {
+    background: var(--card-bg, rgba(16, 22, 30, 0.88));
+    border: 1px solid rgba(0, 191, 255, 0.25);
+    border-radius: 14px;
+    padding: 22px 24px 24px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.25s ease;
+}
+
+.sm-shell:hover {
+    border-color: var(--primary-color, #00bfff);
+    box-shadow: 0 0 28px rgba(0, 191, 255, 0.16);
+}
+
+.sm-shell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-color, #00bfff), transparent);
+    opacity: 0.78;
+}
+
+/* Üst Başlık & Filtre Satırı */
+.sm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+}
+
+.sm-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sm-kicker {
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 0.7em;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    color: var(--primary-color, #00bfff);
+    text-transform: uppercase;
+}
+
+.sm-heading {
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: var(--heading-gold, #f0e68c);
+    font-size: 1.18em;
+}
+
+/* Kategori Filtre Butonları */
+.sm-filters {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sm-filter-btn {
+    background: rgba(8, 12, 18, 0.85);
+    border: 1px solid rgba(0, 191, 255, 0.28);
+    color: var(--text-color, #c9d1d9);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 0.73em;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.2s ease;
+}
+
+.sm-filter-btn:hover {
+    border-color: var(--primary-color, #00bfff);
+    color: var(--primary-color, #00bfff);
+    box-shadow: 0 0 12px rgba(0, 191, 255, 0.22);
+}
+
+.sm-filter-btn.active {
+    background: var(--primary-color, #00bfff);
+    border-color: var(--primary-color, #00bfff);
+    color: #080a0c;
+    box-shadow: 0 0 16px rgba(0, 191, 255, 0.45);
+}
+
+/* 2x2 Kategori Kartları Izgarası */
+.sm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.sm-card {
+    background: rgba(9, 14, 21, 0.86);
+    border: 1px solid rgba(0, 191, 255, 0.22);
+    border-radius: 12px;
+    padding: 16px 18px 18px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, opacity 0.24s ease;
+}
+
+.sm-card::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 3px;
+    height: calc(100% - 24px);
+    border-radius: 0 3px 3px 0;
+    background: var(--primary-color, #00bfff);
+    opacity: 0.48;
+    transition: opacity 0.24s ease;
+}
+
+.sm-card:hover {
+    border-color: rgba(0, 191, 255, 0.65);
+    box-shadow: 0 8px 24px rgba(0, 191, 255, 0.14);
+    transform: translateY(-2px);
+}
+
+.sm-card:hover::before,
+.sm-card.highlighted::before {
+    opacity: 1;
+}
+
+/* Filtrelenince Vurgulanan / Soluklaştırılan Kart Durumu */
+.sm-card.highlighted {
+    border-color: var(--primary-color, #00bfff);
+    background: rgba(0, 191, 255, 0.08);
+    box-shadow: 0 0 26px rgba(0, 191, 255, 0.26);
+    transform: translateY(-3px);
+}
+
+.sm-card.dimmed {
+    opacity: 0.36;
+}
+
+.sm-card.dimmed:hover {
+    opacity: 0.82;
+}
+
+.sm-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px dashed rgba(0, 191, 255, 0.22);
+}
+
+.sm-card-title {
+    margin: 0;
+    font-size: 0.96em;
+    font-weight: 700;
+    color: var(--text-strong, #f0f6fc);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sm-card-icon {
+    font-size: 1.15em;
+}
+
+.sm-card-code {
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 0.68em;
+    letter-spacing: 1px;
+    color: var(--primary-color, #00bfff);
+    opacity: 0.8;
+    text-transform: uppercase;
+}
+
+/* Teknik Yetkinlik Rozetleri (HUD Pill / Tag — Yüzdesiz) */
+.sm-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(0, 191, 255, 0.07);
+    border: 1px solid rgba(0, 191, 255, 0.28);
+    color: #d7eefc;
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 0.77em;
+    font-weight: 600;
+    letter-spacing: 0.35px;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.sm-badge-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary-color, #00bfff);
+    box-shadow: 0 0 6px var(--primary-color, #00bfff);
+    flex-shrink: 0;
+}
+
+.sm-badge:hover {
+    background: rgba(0, 191, 255, 0.2);
+    border-color: var(--primary-color, #00bfff);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(0, 191, 255, 0.36);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   CLEAN MODE & DOKUNMATİK / MOBİL UYUMLULUK
+   ========================================================================== */
+body.clean-mode .sm-shell {
+    background: #161b22;
+    border-color: #30363d;
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+body.clean-mode .sm-shell::before {
+    display: none;
+}
+
+body.clean-mode .sm-card {
+    background: #0d1117;
+    border-color: #30363d;
+}
+
+body.clean-mode .sm-card.highlighted {
+    background: rgba(56, 189, 248, 0.09);
+    border-color: var(--primary-color, #38bdf8);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+body.clean-mode .sm-badge {
+    background: rgba(56, 189, 248, 0.08);
+    border-color: #30363d;
+    color: #e6edf3;
+    font-family: var(--font-sans, 'Segoe UI', sans-serif);
+}
+
+body.clean-mode .sm-badge:hover {
+    border-color: var(--primary-color, #38bdf8);
+    box-shadow: none;
+}
+
+body.clean-mode .sm-badge-dot {
+    box-shadow: none;
+}
+
+body.clean-mode .sm-filter-btn {
+    cursor: pointer !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .sm-filter-btn {
+        cursor: auto !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .sm-shell {
+        padding: 16px 15px 18px;
+        backdrop-filter: none;
+    }
+
+    .sm-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .sm-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .sm-card {
+        padding: 14px 14px 16px;
+    }
+
+    .sm-badge {
+        font-size: 0.74em;
+        padding: 5px 10px;
+    }
+
+    .sm-filter-btn {
+        font-size: 0.7em;
+        padding: 5px 10px;
+    }
+}

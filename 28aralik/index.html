@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>28 Aralık</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1021'/%3E%3Cpath d='M32 52S12 39.4 12 24.5C12 17.6 17.4 12 24 12c4.1 0 7.7 2.2 8 5.2.3-3 3.9-5.2 8-5.2 6.6 0 12 5.6 12 12.5C52 39.4 32 52 32 52z' fill='%23F5B041'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+
+    <!-- ZARİF ALTIN OKUMA İLERLEME ÇUBUĞU (2px) -->
+    <div class="scroll-progress-track" aria-hidden="true">
+        <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- YUMUŞAK KAR YAĞIŞI ARKA PLAN CANVAS -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- EKRAN KENARLARINDAN UZANAN BOTANİK İLLÜSTRASYONLAR (SOL: BEYAZ LİLYUM · SAĞ: KOKİNA) -->
+    <div class="botanical-edge-layer" aria-hidden="true">
+        <!-- Paylaşılan Suluboya & Altın Gradyan Tanımları -->
+        <svg class="botanical-defs-svg" width="0" height="0" focusable="false">
+            <defs>
+                <!-- Beyaz Lilyum Taç Yaprak Suluboya Gradyanları -->
+                <linearGradient id="lilyPetalMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.96"/>
+                    <stop offset="58%" stop-color="#F6EDDA" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#DFCFAF" stop-opacity="0.72"/>
+                </linearGradient>
+                <linearGradient id="lilyPetalShadow" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#D5C4A1" stop-opacity="0.65"/>
+                    <stop offset="55%" stop-color="#F2E7CF" stop-opacity="0.86"/>
+                    <stop offset="100%" stop-color="#FFFDF9" stop-opacity="0.95"/>
+                </linearGradient>
+                <linearGradient id="emeraldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#143B2D" stop-opacity="0.9"/>
+                    <stop offset="55%" stop-color="#235C46" stop-opacity="0.82"/>
+                    <stop offset="100%" stop-color="#387C60" stop-opacity="0.62"/>
+                </linearGradient>
+                <linearGradient id="pineLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0F2E22" stop-opacity="0.92"/>
+                    <stop offset="55%" stop-color="#1C4C39" stop-opacity="0.86"/>
+                    <stop offset="100%" stop-color="#2D6B52" stop-opacity="0.72"/>
+                </linearGradient>
+                <!-- Tok Bordo-Kırmızı Kokina Meyve Tanesi Gradyanı -->
+                <radialGradient id="kokinaBerry" cx="34%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#DC4A58"/>
+                    <stop offset="38%" stop-color="#A61D2C"/>
+                    <stop offset="78%" stop-color="#75111D"/>
+                    <stop offset="100%" stop-color="#4A0911"/>
+                </radialGradient>
+                <radialGradient id="goldBotanicalGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#F5B041" stop-opacity="0"/>
+                </radialGradient>
+                <!-- Yumuşak Editoryal Gölge -->
+                <filter id="botanicalSoftShadow" x="-15%" y="-15%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#040712" flood-opacity="0.45"/>
+                </filter>
+            </defs>
+        </svg>
+
+        <!-- SOL ÜST-ORTA: BEYAZ LİLYUM DALI #1 -->
+        <div class="edge-botanical edge-left edge-left-top">
+            <svg class="botanical-branch-svg sway-left-1" viewBox="0 0 260 320" fill="none" filter="url(#botanicalSoftShadow)">
+                <!-- Ana zarif kıvrımlı dal -->
+                <path d="M-8 238 C36 218, 76 184, 114 146 C144 116, 174 88, 206 68" stroke="#2D664F" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M62 195 C88 188, 124 196, 162 214" stroke="#295E48" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M98 162 C92 126, 98 92, 112 62" stroke="#295E48" stroke-width="1.6" stroke-linecap="round"/>
+
+                <!-- Koyu zümrüt ince lilyum yaprakları -->
+                <path d="M12 228 C38 194, 72 178, 96 186 C68 206, 42 222, 12 228Z" fill="url(#emeraldLeaf)" stroke="#48876D" stroke-width="0.75"/>
+                <path d="M44 205 C26 168, 34 128, 56 106 C60 144, 58 176, 44 205Z" fill="url(#emeraldLeaf)" stroke="#48876D" stroke-width="0.75"/>
+                <path d="M78 180 C108 158, 146 154, 174 166 C142 182, 108 186, 78 180Z" fill="url(#emeraldLeaf)" stroke="#48876D" stroke-width="0.75"/>
+                <path d="M36 220 C68 230, 104 246, 128 268 C94 256, 62 240, 36 220Z" fill="url(#emeraldLeaf)" stroke="#48876D" stroke-width="0.7"/>
+                <!-- İnce yaprak damarları -->
+                <path d="M18 224 Q52 200 84 188 M45 200 Q46 154 54 116 M84 179 Q124 166 162 166" stroke="#89BBA5" stroke-opacity="0.34" stroke-width="0.65" stroke-linecap="round"/>
+
+                <!-- Lilyum Goncası (Üst dal) -->
+                <g transform="translate(114, 58) rotate(-18)">
+                    <path d="M0 10 C-9 -4, -7 -24, 0 -32 C7 -24, 9 -4, 0 10Z" fill="url(#lilyPetalShadow)" stroke="#E3C78C" stroke-width="0.8"/>
+                    <path d="M0 10 C-4 -6, -3 -22, 0 -31" stroke="#F5B041" stroke-opacity="0.45" stroke-width="0.65"/>
+                </g>
+
+                <!-- BÜYÜK AÇMIŞ BEYAZ LİLYUM ÇİÇEĞİ (Sağ üst uç) -->
+                <g transform="translate(194, 78) rotate(26)">
+                    <circle cx="0" cy="0" r="30" fill="url(#goldBotanicalGlow)" opacity="0.28"/>
+                    <!-- Arka taç yapraklar -->
+                    <path d="M0 0 C-18 -14, -22 -42, -6 -58 C4 -40, 12 -18, 0 0Z" fill="url(#lilyPetalShadow)" stroke="#E0C387" stroke-width="0.85"/>
+                    <path d="M0 0 C18 -14, 22 -42, 6 -58 C-4 -40, -12 -18, 0 0Z" fill="url(#lilyPetalShadow)" stroke="#E0C387" stroke-width="0.85"/>
+                    <path d="M0 0 C-22 10, -44 8, -56 -4 C-38 -14, -18 -12, 0 0Z" fill="url(#lilyPetalShadow)" stroke="#E0C387" stroke-width="0.85"/>
+                    <!-- Ön ana taç yapraklar -->
+                    <path d="M0 0 C-13 -20, -10 -48, 0 -64 C10 -48, 13 -20, 0 0Z" fill="url(#lilyPetalMain)" stroke="#E8CE96" stroke-width="0.9"/>
+                    <path d="M0 0 C20 -12, 46 -8, 60 6 C42 16, 18 14, 0 0Z" fill="url(#lilyPetalMain)" stroke="#E8CE96" stroke-width="0.9"/>
+                    <path d="M0 0 C-16 18, -14 44, 0 56 C14 44, 16 18, 0 0Z" fill="url(#lilyPetalMain)" stroke="#E8CE96" stroke-width="0.9"/>
+                    <!-- İnce altın taç damarları -->
+                    <path d="M0 -4 L0 -46 M3 1 L44 5 M-3 3 L0 40" stroke="#DFB45F" stroke-opacity="0.38" stroke-width="0.7" stroke-linecap="round"/>
+                    <!-- İnce altın stamenler & polen başlıkları -->
+                    <path d="M0 0 C-4 -10, -10 -20, -14 -28 M0 0 C1 -12, 2 -24, 3 -34 M0 0 C8 -8, 16 -14, 24 -18 M0 0 C-9 4, -18 8, -24 12" stroke="#C9963B" stroke-width="0.9" stroke-linecap="round"/>
+                    <ellipse cx="-14.5" cy="-29" rx="3.2" ry="1.6" transform="rotate(-35 -14.5 -29)" fill="#F5B041"/>
+                    <ellipse cx="3.2" cy="-35" rx="3.4" ry="1.7" transform="rotate(10 3.2 -35)" fill="#FDE68A"/>
+                    <ellipse cx="25" cy="-18.5" rx="3.2" ry="1.6" transform="rotate(28 25 -18.5)" fill="#F5B041"/>
+                    <ellipse cx="-25" cy="12.5" rx="2.9" ry="1.5" transform="rotate(-18 -25 12.5)" fill="#E5A93C"/>
+                    <circle cx="0" cy="0" r="2.8" fill="#B68B3C"/>
+                </g>
+
+                <!-- İKİNCİ ZARİF BEYAZ LİLYUM (Alt dal ucu) -->
+                <g transform="translate(158, 214) rotate(54) scale(0.76)">
+                    <path d="M0 0 C-15 -14, -18 -40, -3 -54 C8 -38, 10 -16, 0 0Z" fill="url(#lilyPetalShadow)" stroke="#E0C387" stroke-width="0.9"/>
+                    <path d="M0 0 C16 -12, 42 -8, 54 6 C38 15, 16 12, 0 0Z" fill="url(#lilyPetalMain)" stroke="#E8CE96" stroke-width="0.9"/>
+                    <path d="M0 0 C-18 10, -40 12, -52 2 C-36 -10, -16 -10, 0 0Z" fill="url(#lilyPetalMain)" stroke="#E8CE96" stroke-width="0.9"/>
+                    <path d="M0 0 C-12 16, -10 38, 2 48 C14 38, 14 16, 0 0Z" fill="url(#lilyPetalShadow)" stroke="#E0C387" stroke-width="0.9"/>
+                    <path d="M0 0 C-2 -12, -6 -22, -9 -30 M0 0 C6 -10, 14 -16, 20 -20 M0 0 C-10 2, -20 4, -26 6" stroke="#C9963B" stroke-width="1" stroke-linecap="round"/>
+                    <ellipse cx="-9.5" cy="-31" rx="3.2" ry="1.6" fill="#F5B041"/>
+                    <ellipse cx="21" cy="-20.5" rx="3.2" ry="1.6" fill="#FDE68A"/>
+                    <ellipse cx="-27" cy="6.5" rx="3" ry="1.5" fill="#F5B041"/>
+                </g>
+
+                <!-- İnce altın yıldız tozu parıltıları -->
+                <circle cx="152" cy="112" r="1.4" fill="#FDE68A" opacity="0.65"/>
+                <circle cx="218" cy="144" r="1.1" fill="#F5B041" opacity="0.55"/>
+                <circle cx="122" cy="242" r="1.2" fill="#FDE68A" opacity="0.5"/>
+            </svg>
+        </div>
+
+        <!-- SOL ORTA (MEKTUP HİZASI): BEYAZ LİLYUM DALI #2 -->
+        <div class="edge-botanical edge-left edge-left-mid">
+            <svg class="botanical-branch-svg sway-left-2" viewBox="0 0 240 280" fill="none" filter="url(#botanicalSoftShadow)">
+                <path d="M-10 92 C32 108, 76 132, 122 152 C152 165, 178 170, 198 164" stroke="#2B624C" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M68 128 C96 102, 128 84, 158 76" stroke="#295D47" stroke-width="1.6" stroke-linecap="round"/>
+
+                <!-- Koyu zümrüt yapraklar -->
+                <path d="M18 104 C50 86, 86 80, 112 92 C82 106, 48 112, 18 104Z" fill="url(#emeraldLeaf)" stroke="#48876D" stroke-width="0.75"/>
+                <path d="M48 118 C40 152, 52 186, 76 206 C76 172, 68 140, 48 118Z" fill="url(#emeraldLeaf)" stroke="#48876D" stroke-width="0.75"/>
+                <path d="M98 142 C122 168, 144 196, 152 224 C126 200, 108 172, 98 142Z" fill="url(#emeraldLeaf)" stroke="#48876D" stroke-width="0.7"/>
+                <path d="M24 102 Q62 92 100 92 M52 126 Q62 160 72 194" stroke="#89BBA5" stroke-opacity="0.32" stroke-width="0.65"/>
+
+                <!-- Üst beyaz lilyum goncası -->
+                <g transform="translate(160, 74) rotate(56)">
+                    <path d="M0 10 C-8 -6, -6 -24, 0 -32 C6 -24, 8 -6, 0 10Z" fill="url(#lilyPetalMain)" stroke="#E3C78C" stroke-width="0.8"/>
+                </g>
+
+                <!-- Ana beyaz lilyum çiçeği -->
+                <g transform="translate(184, 164) rotate(72) scale(0.9)">
+                    <circle cx="0" cy="0" r="28" fill="url(#goldBotanicalGlow)" opacity="0.24"/>
+                    <path d="M0 0 C-18 -14, -20 -42, -4 -56 C6 -38, 12 -16, 0 0Z" fill="url(#lilyPetalShadow)" stroke="#E0C387" stroke-width="0.85"/>
+                    <path d="M0 0 C18 -14, 20 -42, 4 -56 C-6 -38, -12 -16, 0 0Z" fill="url(#lilyPetalMain)" stroke="#E8CE96" stroke-width="0.85"/>
+                    <path d="M0 0 C20 -10, 44 -4, 56 10 C38 18, 16 14, 0 0Z" fill="url(#lilyPetalMain)" stroke="#E8CE96" stroke-width="0.85"/>
+                    <path d="M0 0 C-20 -8, -42 -2, -52 12 C-34 18, -14 14, 0 0Z" fill="url(#lilyPetalShadow)" stroke="#E0C387" stroke-width="0.85"/>
+                    <path d="M0 0 C-12 18, -8 40, 2 50 C14 40, 14 18, 0 0Z" fill="url(#lilyPetalMain)" stroke="#E8CE96" stroke-width="0.85"/>
+                    <path d="M0 0 L-8 -28 M0 0 L4 -32 M0 0 L18 -18" stroke="#C9963B" stroke-width="0.95" stroke-linecap="round"/>
+                    <ellipse cx="-8.5" cy="-29" rx="3" ry="1.5" fill="#F5B041"/>
+                    <ellipse cx="4.5" cy="-33" rx="3.2" ry="1.6" fill="#FDE68A"/>
+                    <ellipse cx="19" cy="-18.5" rx="3" ry="1.5" fill="#F5B041"/>
+                </g>
+
+                <circle cx="132" cy="114" r="1.2" fill="#FDE68A" opacity="0.58"/>
+            </svg>
+        </div>
+
+        <!-- SOL ALT: İNCE BEYAZ LİLYUM FİLİZİ #3 -->
+        <div class="edge-botanical edge-left edge-left-bot">
+            <svg class="botanical-branch-svg sway-left-3" viewBox="0 0 210 220" fill="none" filter="url(#botanicalSoftShadow)">
+                <path d="M-8 176 C36 164, 82 140, 134 104" stroke="#2A604A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M22 164 C48 134, 82 122, 108 128 C80 148, 52 160, 22 164Z" fill="url(#emeraldLeaf)" stroke="#48876D" stroke-width="0.75"/>
+                <path d="M56 150 C86 156, 118 168, 138 188 C108 180, 78 168, 56 150Z" fill="url(#emeraldLeaf)" stroke="#48876D" stroke-width="0.7"/>
+                <g transform="translate(136, 102) rotate(36) scale(0.74)">
+                    <path d="M0 0 C-15 -14, -16 -40, 0 -54 C14 -40, 15 -14, 0 0Z" fill="url(#lilyPetalMain)" stroke="#E8CE96" stroke-width="0.9"/>
+                    <path d="M0 0 C18 -10, 42 -6, 54 8 C36 16, 16 12, 0 0Z" fill="url(#lilyPetalMain)" stroke="#E8CE96" stroke-width="0.9"/>
+                    <path d="M0 0 C-18 -8, -40 -4, -50 8 C-34 15, -14 12, 0 0Z" fill="url(#lilyPetalShadow)" stroke="#E0C387" stroke-width="0.9"/>
+                    <path d="M0 0 C-10 16, -8 36, 2 46 C12 36, 12 16, 0 0Z" fill="url(#lilyPetalShadow)" stroke="#E0C387" stroke-width="0.85"/>
+                    <path d="M0 0 L-6 -26 M0 0 L6 -28 M0 0 L18 -16" stroke="#C9963B" stroke-width="0.95" stroke-linecap="round"/>
+                    <ellipse cx="-6.5" cy="-27" rx="3" ry="1.5" fill="#F5B041"/>
+                    <ellipse cx="6.5" cy="-29" rx="3" ry="1.5" fill="#FDE68A"/>
+                    <ellipse cx="19" cy="-16.5" rx="2.8" ry="1.4" fill="#F5B041"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- SAĞ ÜST-ORTA: KOKİNA DALI #1 (KOYU ÇAM YEŞİLİ YAPRAKLAR + TOK BORDO TANELER + ALTIN PARILTI) -->
+        <div class="edge-botanical edge-right edge-right-top">
+            <svg class="botanical-branch-svg sway-right-1" viewBox="0 0 260 320" fill="none" filter="url(#botanicalSoftShadow)">
+                <!-- Ana zarif kokina gövdesi -->
+                <path d="M268 88 C218 112, 168 144, 116 178 C88 196, 62 212, 42 222" stroke="#1E4E3B" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M196 128 C176 92, 146 66, 110 52" stroke="#1C4A38" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M156 154 C144 196, 138 232, 144 264" stroke="#1C4A38" stroke-width="1.6" stroke-linecap="round"/>
+
+                <!-- Sivri uçlu koyu çam yeşili kokina yaprakları -->
+                <path d="M236 104 C216 74, 188 60, 166 64 C186 86, 210 100, 236 104Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.8"/>
+                <path d="M224 114 C216 148, 200 176, 180 192 C186 160, 200 134, 224 114Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.8"/>
+                <path d="M180 140 C152 114, 120 106, 94 116 C122 134, 152 144, 180 140Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.8"/>
+                <path d="M172 148 C184 182, 178 214, 162 238 C156 206, 158 176, 172 148Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.8"/>
+                <path d="M132 168 C108 144, 78 138, 52 148 C78 164, 106 172, 132 168Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.8"/>
+                <path d="M116 178 C114 210, 100 236, 78 250 C86 220, 98 196, 116 178Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.8"/>
+                <path d="M158 88 C134 62, 108 52, 86 58 C108 74, 132 86, 158 88Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.75"/>
+                <path d="M84 198 C64 184, 40 186, 22 200 C44 208, 66 208, 84 198Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.75"/>
+
+                <!-- İnce altın-zümrüt yaprak orta damarları -->
+                <path d="M230 100 Q202 78 174 68 M174 138 Q138 122 104 118 M126 166 Q92 152 62 150 M112 184 Q98 214 84 242" stroke="#D7B773" stroke-opacity="0.28" stroke-width="0.65" stroke-linecap="round"/>
+
+                <!-- ANA KOKİNA MEYVE SALKIMI #1 (Üst-orta) -->
+                <g>
+                    <circle cx="150" cy="146" r="24" fill="url(#goldBotanicalGlow)" opacity="0.22"/>
+                    <circle cx="144" cy="142" r="8.2" fill="url(#kokinaBerry)"/>
+                    <circle cx="141.2" cy="139.2" r="2.1" fill="#FDE68A" opacity="0.55"/>
+                    <circle cx="157" cy="148" r="7.8" fill="url(#kokinaBerry)"/>
+                    <circle cx="154.4" cy="145.4" r="1.9" fill="#FFFDF5" opacity="0.5"/>
+                    <circle cx="146" cy="156" r="7.4" fill="url(#kokinaBerry)"/>
+                    <circle cx="143.6" cy="153.6" r="1.7" fill="#FDE68A" opacity="0.48"/>
+                    <circle cx="134" cy="151" r="6.6" fill="url(#kokinaBerry)"/>
+                    <circle cx="131.9" cy="148.9" r="1.5" fill="#FFFDF5" opacity="0.45"/>
+                    <circle cx="156" cy="135" r="6.2" fill="url(#kokinaBerry)"/>
+                    <circle cx="154.1" cy="133.2" r="1.4" fill="#FDE68A" opacity="0.5"/>
+                </g>
+
+                <!-- KOKİNA MEYVE SALKIMI #2 (Sol uç) -->
+                <g>
+                    <circle cx="88" cy="190" r="19" fill="url(#goldBotanicalGlow)" opacity="0.18"/>
+                    <circle cx="84" cy="188" r="7.2" fill="url(#kokinaBerry)"/>
+                    <circle cx="81.6" cy="185.6" r="1.8" fill="#FDE68A" opacity="0.55"/>
+                    <circle cx="95" cy="193" r="6.6" fill="url(#kokinaBerry)"/>
+                    <circle cx="92.8" cy="190.8" r="1.5" fill="#FFFDF5" opacity="0.48"/>
+                    <circle cx="84" cy="199" r="6.1" fill="url(#kokinaBerry)"/>
+                    <circle cx="82" cy="197.1" r="1.4" fill="#FDE68A" opacity="0.46"/>
+                </g>
+
+                <!-- KOKİNA MEYVE SALKIMI #3 (Üst ince dal) -->
+                <g>
+                    <circle cx="122" cy="68" r="6.2" fill="url(#kokinaBerry)"/>
+                    <circle cx="120" cy="66" r="1.5" fill="#FDE68A" opacity="0.52"/>
+                    <circle cx="132" cy="74" r="5.6" fill="url(#kokinaBerry)"/>
+                    <circle cx="130.2" cy="72.3" r="1.3" fill="#FFFDF5" opacity="0.45"/>
+                </g>
+
+                <!-- Çok hafif altın parıltı vurguları -->
+                <circle cx="168" cy="122" r="1.5" fill="#FDE68A" opacity="0.72"/>
+                <circle cx="114" cy="144" r="1.2" fill="#F5B041" opacity="0.62"/>
+                <circle cx="70" cy="176" r="1.4" fill="#FDE68A" opacity="0.65"/>
+                <circle cx="146" cy="212" r="1.1" fill="#F5B041" opacity="0.52"/>
+            </svg>
+        </div>
+
+        <!-- SAĞ ALT-ORTA: KOKİNA DALI #2 -->
+        <div class="edge-botanical edge-right edge-right-bot">
+            <svg class="botanical-branch-svg sway-right-2" viewBox="0 0 240 270" fill="none" filter="url(#botanicalSoftShadow)">
+                <path d="M248 214 C198 196, 148 164, 96 122 C74 104, 54 88, 38 78" stroke="#1E4E3B" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M168 176 C144 198, 114 212, 82 216" stroke="#1B4836" stroke-width="1.6" stroke-linecap="round"/>
+
+                <!-- Koyu çam yeşili yapraklar -->
+                <path d="M214 198 C198 166, 178 144, 156 134 C168 162, 188 184, 214 198Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.8"/>
+                <path d="M200 192 C182 222, 156 240, 130 244 C150 220, 174 202, 200 192Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.8"/>
+                <path d="M150 162 C136 128, 114 106, 90 98 C106 126, 126 148, 150 162Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.8"/>
+                <path d="M138 156 C116 176, 86 184, 60 176 C86 160, 112 152, 138 156Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.8"/>
+                <path d="M96 122 C88 92, 68 72, 44 66 C58 92, 74 110, 96 122Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.75"/>
+                <path d="M84 116 C64 128, 42 130, 24 120 C44 110, 64 108, 84 116Z" fill="url(#pineLeaf)" stroke="#3D7F64" stroke-width="0.75"/>
+                <path d="M206 192 Q184 162 162 142 M144 156 Q120 124 98 106 M132 156 Q98 168 68 174" stroke="#D7B773" stroke-opacity="0.28" stroke-width="0.65"/>
+
+                <!-- Kokina salkımı #1 -->
+                <g>
+                    <circle cx="144" cy="158" r="22" fill="url(#goldBotanicalGlow)" opacity="0.2"/>
+                    <circle cx="140" cy="156" r="7.8" fill="url(#kokinaBerry)"/>
+                    <circle cx="137.4" cy="153.4" r="1.9" fill="#FDE68A" opacity="0.55"/>
+                    <circle cx="152" cy="162" r="7.2" fill="url(#kokinaBerry)"/>
+                    <circle cx="149.6" cy="159.6" r="1.7" fill="#FFFDF5" opacity="0.5"/>
+                    <circle cx="142" cy="169" r="6.8" fill="url(#kokinaBerry)"/>
+                    <circle cx="139.8" cy="166.8" r="1.6" fill="#FDE68A" opacity="0.48"/>
+                    <circle cx="131" cy="164" r="6.0" fill="url(#kokinaBerry)"/>
+                    <circle cx="129.2" cy="162.2" r="1.3" fill="#FFFDF5" opacity="0.45"/>
+                </g>
+
+                <!-- Kokina salkımı #2 -->
+                <g>
+                    <circle cx="88" cy="118" r="6.8" fill="url(#kokinaBerry)"/>
+                    <circle cx="85.8" cy="115.8" r="1.6" fill="#FDE68A" opacity="0.55"/>
+                    <circle cx="98" cy="124" r="6.1" fill="url(#kokinaBerry)"/>
+                    <circle cx="96.1" cy="122.1" r="1.4" fill="#FFFDF5" opacity="0.48"/>
+                    <circle cx="86" cy="129" r="5.5" fill="url(#kokinaBerry)"/>
+                </g>
+
+                <!-- İnce altın parıltılar -->
+                <circle cx="116" cy="142" r="1.4" fill="#FDE68A" opacity="0.68"/>
+                <circle cx="168" cy="146" r="1.2" fill="#F5B041" opacity="0.58"/>
+                <circle cx="66" cy="96" r="1.3" fill="#FDE68A" opacity="0.6"/>
+            </svg>
+        </div>
+    </div>
+    <!-- KASA AÇILIŞI ALTIN IŞILTI PATLAMASI CANVAS -->
+    <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+    <!-- ÜST SABİT BARI: MÜZİK KONTROLÜ -->
+    <header class="top-utility-bar" id="top-utility-bar" aria-label="Sayfa Kontrolleri">
+        <div class="music-control-wrap">
+            <button type="button" class="music-btn" id="music-toggle-btn" aria-pressed="false" title="Arka Plan Müziği">
+                <span class="music-icon" id="music-icon" aria-hidden="true">♪</span>
+                <span id="music-label">Müzik Aç</span>
+            </button>
+            <button type="button" class="music-unlock-prompt" id="music-unlock-prompt" aria-hidden="true">
+                Müziği Başlat 🎵
+            </button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         AŞAMA 1: ŞİFRELİ KASA EKRANI (LOCK SCREEN)
+         ===================================================================== -->
+    <section id="lock-screen" class="screen-overlay lock-screen" aria-label="Şifreli Dijital Kasa">
+        <div class="vault-card" id="vault-card">
+            <div class="vault-emblem" id="vault-emblem" aria-hidden="true">
+                <div class="vault-ring outer-ring"></div>
+                <div class="vault-ring inner-ring"></div>
+                <svg class="lock-svg" viewBox="0 0 64 64" fill="none">
+                    <path class="lock-shackle" d="M21 28V20C21 13.925 25.925 9 32 9C38.075 9 43 13.925 43 20V28" stroke="#FDE68A" stroke-width="3.2" stroke-linecap="round"/>
+                    <rect x="15" y="27" width="34" height="26" rx="7" fill="rgba(245, 176, 65, 0.16)" stroke="#F5B041" stroke-width="2.6"/>
+                    <circle cx="32" cy="38.5" r="3.4" fill="#FDE68A"/>
+                    <path d="M32 41.5V46" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <span class="vault-date-chip">28 ARALIK 2026 · ÖZEL ARŞİV</span>
+            <h1 class="vault-title">Nehir İçin Dijital Kasa</h1>
+            <p class="vault-subtitle">
+                1. yılımızın hatıraları bu karlı gecenin ardında saklı.<br>
+                Açmak için sihirli kelimeyi fısılda...
+            </p>
+
+            <form id="vault-form" class="vault-form" autocomplete="off">
+                <label for="vault-password" class="sr-only">Kasa Şifresi</label>
+                <div class="vault-input-wrap">
+                    <input
+                        type="text"
+                        id="vault-password"
+                        class="vault-input"
+                        placeholder="Şifreyi yaz..."
+                        autocomplete="off"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        required
+                    >
+                    <button type="submit" id="vault-submit-btn" class="vault-submit-btn">Kasayı Aç ✨</button>
+                </div>
+                <p id="vault-feedback" class="vault-feedback" role="alert" aria-live="polite"></p>
+            </form>
+
+            <div class="vault-footnote">1. yılımızın sonsuza dek açık özel arşivi ✨</div>
+        </div>
+    </section>
+
+    <!-- SİNEMATİK KASA AÇILIŞ KARŞILAMA EKRANI -->
+    <div id="welcome-flash" class="welcome-flash" aria-hidden="true">
+        <div class="welcome-flash-inner">
+            <span class="welcome-star">✨</span>
+            <p class="welcome-text">Hoş geldin Nehir...</p>
+            <h2 class="welcome-sub">1. Yılımız Kutlu Olsun</h2>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         AŞAMA 2: ANA İÇERİK — ÇİZGİ ROMAN HİKAYESİ, SAYAÇ, MEKTUP, KARTLAR, KUPON
+         ===================================================================== -->
+    <main id="main-content" class="main-content hidden" aria-hidden="true">
+
+        <!-- HERO & CANLI BİRLİKTELİK SAYACI -->
+        <section class="hero-section">
+            <div class="hero-badge">✦ 1. YIL DÖNÜMÜ · 28 ARALIK 2026 ✦</div>
+            <h1 class="hero-title">Bizim Kış Hikayemiz</h1>
+            <p class="hero-lead">
+                Kar taneleri kadar zarif, bir ömür kadar sıcak ilk 365 günümüzün çizgi romanı...
+            </p>
+
+            <!-- CANLI BİRLİKTELİK SAYACI (2025-12-28T00:00:00+03:00'dan itibaren) -->
+            <div class="love-counter-card" aria-label="Birliktelik Sayacı">
+                <div class="love-counter-label">
+                    <svg class="counter-heartbeat-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span>28 Aralık 2025'ten Beri Birlikte</span>
+                </div>
+                <div class="love-counter-grid">
+                    <div class="counter-cell">
+                        <span class="counter-num" id="cnt-days">365</span>
+                        <span class="counter-unit">Gün</span>
+                    </div>
+                    <span class="counter-sep" aria-hidden="true">:</span>
+                    <div class="counter-cell">
+                        <span class="counter-num" id="cnt-hours">00</span>
+                        <span class="counter-unit">Saat</span>
+                    </div>
+                    <span class="counter-sep" aria-hidden="true">:</span>
+                    <div class="counter-cell">
+                        <span class="counter-num" id="cnt-mins">00</span>
+                        <span class="counter-unit">Dakika</span>
+                    </div>
+                    <span class="counter-sep" aria-hidden="true">:</span>
+                    <div class="counter-cell">
+                        <span class="counter-num" id="cnt-secs">00</span>
+                        <span class="counter-unit">Saniye</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="start-story-btn" id="start-story-btn">
+                Hikayeye Başla ↓
+            </button>
+        </section>
+
+        <!-- ÇİZGİ ROMAN PANELLERİ (app.js içindeki PANELS dizisinden üretilir) -->
+        <section id="comic-story" class="comic-story-section" aria-label="Çizgi Roman Hikayemiz">
+            <div class="section-eyebrow">BÖLÜM I — SAYFA SAYFA BİZ</div>
+            <h2 class="section-heading">Dört Sahne, Bir Ömürlük Başlangıç</h2>
+            <div id="comic-panels-container" class="comic-panels"></div>
+        </section>
+
+        <!-- GİZLİ ANI KARTLARI (3D FLIP-CARDS) -->
+        <section id="memories-section" class="memories-section" aria-label="Gizli Anı Kartları">
+            <div class="section-eyebrow">BÖLÜM II — KÜÇÜK SIRLAR</div>
+            <h2 class="section-heading">Gizli Anı Kartları</h2>
+            <p class="section-sub">Çevirmek için kartlara dokun ✨</p>
+            <div id="memory-cards-grid" class="memory-cards-grid"></div>
+        </section>
+
+        <!-- İNTERAKTİF FOTOĞRAF KALBİ (PHOTO HEART MOSAIC) -->
+        <section id="photo-heart-section" class="photo-heart-section" aria-label="Bizden Kareler — 365 Günün Özeti">
+            <!-- Zarif Botanik Bölüm Ayırıcı: Beyaz Lilyum & Kokina -->
+            <div class="botanical-divider" aria-hidden="true">
+                <span class="botanical-divider-line"></span>
+                <svg class="botanical-divider-svg" viewBox="0 0 120 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Sol ince kokina dalı -->
+                    <path d="M52 19 C38 19 26 16 14 11" stroke="#36624F" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M36 17 C31 11 24 9 19 11 C24 14 30 17 36 17Z" fill="#234F3E" fill-opacity="0.72" stroke="#457A63" stroke-width="0.7"/>
+                    <path d="M44 18 C40 24 33 27 27 25 C32 22 38 19 44 18Z" fill="#1E4636" fill-opacity="0.68" stroke="#457A63" stroke-width="0.7"/>
+                    <circle cx="43" cy="15" r="2.3" fill="#9E222E"/>
+                    <circle cx="38" cy="18.5" r="2.1" fill="#B52B39"/>
+                    <circle cx="45.5" cy="19.5" r="1.9" fill="#8A1C27"/>
+                    <!-- Merkez minimal beyaz lilyum çiçeği -->
+                    <path d="M60 17 C55 10 55 4 60 2 C65 4 65 10 60 17Z" fill="#FDF6E3" fill-opacity="0.88" stroke="#E5C88B" stroke-width="0.7"/>
+                    <path d="M60 17 C52 13 48 16 49 21 C54 22 57 20 60 17Z" fill="#F5ECD7" fill-opacity="0.82" stroke="#E5C88B" stroke-width="0.7"/>
+                    <path d="M60 17 C68 13 72 16 71 21 C66 22 63 20 60 17Z" fill="#F5ECD7" fill-opacity="0.82" stroke="#E5C88B" stroke-width="0.7"/>
+                    <path d="M60 17 C56 23 57 29 60 31 C63 29 64 23 60 17Z" fill="#FDF6E3" fill-opacity="0.78" stroke="#E5C88B" stroke-width="0.7"/>
+                    <circle cx="60" cy="16.8" r="1.7" fill="#F5B041"/>
+                    <!-- Sağ ince kokina dalı -->
+                    <path d="M68 19 C82 19 94 16 106 11" stroke="#36624F" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M84 17 C89 11 96 9 101 11 C96 14 90 17 84 17Z" fill="#234F3E" fill-opacity="0.72" stroke="#457A63" stroke-width="0.7"/>
+                    <path d="M76 18 C80 24 87 27 93 25 C88 22 82 19 76 18Z" fill="#1E4636" fill-opacity="0.68" stroke="#457A63" stroke-width="0.7"/>
+                    <circle cx="77" cy="15" r="2.3" fill="#9E222E"/>
+                    <circle cx="82" cy="18.5" r="2.1" fill="#B52B39"/>
+                    <circle cx="74.5" cy="19.5" r="1.9" fill="#8A1C27"/>
+                </svg>
+                <span class="botanical-divider-line"></span>
+            </div>
+
+            <div class="section-eyebrow">BÖLÜM III — 365 GÜNÜN ÖZETİ</div>
+            <h2 class="section-heading">Bizden Kareler</h2>
+            <p class="section-sub">Her kareye dokunarak büyük halini görebilirsin</p>
+
+            <div class="photo-heart-floating">
+                <div id="photo-heart-grid" class="photo-heart-grid" role="list" aria-label="Kalp düzeninde fotoğraf albümü"></div>
+            </div>
+        </section>
+
+        <!-- DAKTİLO EFEKTLİ YIL DÖNÜMÜ MEKTUBU -->
+        <section id="letter-section" class="letter-section" aria-label="Yıl Dönümü Mektubu">
+            <div class="section-eyebrow">BÖLÜM IV — SANA BİR NOT</div>
+            <div class="parchment-card">
+                <div class="wax-seal" aria-hidden="true">T &amp; N</div>
+                <div class="parchment-header">
+                    <span class="parchment-date">28 Aralık 2026, Karabük</span>
+                    <h2 class="parchment-title">Sevgili Nehir'e,</h2>
+                </div>
+                <div id="typewriter-letter" class="parchment-body" aria-live="polite"></div>
+                <div class="parchment-footer">
+                    <span class="parchment-sign">— Seni her gün biraz daha fazla seven Taha 💛</span>
+                    <div class="letter-controls">
+                        <button type="button" id="btn-letter-instant" class="letter-ctrl-btn">Hepsini Göster</button>
+                        <button type="button" id="btn-letter-replay" class="letter-ctrl-btn">Tekrar Oku ↻</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MEKTUBU HATIRA KARTI OLARAK İNDİR -->
+            <div class="letter-download-wrap">
+                <button type="button" id="btn-letter-download" class="letter-download-btn">
+                    Mektubu Kart Olarak İndir ✨
+                </button>
+                <p id="letter-download-status" class="letter-download-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <!-- KİŞİSEL SESLİ NOT OYNATICISI -->
+            <div class="voice-note-card" id="voice-note-card" aria-label="Kişisel Sesli Not Oynatıcı">
+                <div class="voice-note-header">
+                    <h3 class="voice-note-title">Sana Küçük Bir Sesli Not 🎙️</h3>
+                    <p class="voice-note-sub" id="voice-note-sub">Dinlemek için dokun</p>
+                </div>
+
+                <div class="voice-player-row">
+                    <button type="button" id="voice-play-btn" class="voice-play-btn" aria-label="Sesli notu oynat" aria-pressed="false">
+                        <svg class="voice-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
+                        </svg>
+                        <svg class="voice-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="6.5" y="5" width="4" height="14" rx="1.4"/>
+                            <rect x="13.5" y="5" width="4" height="14" rx="1.4"/>
+                        </svg>
+                    </button>
+
+                    <div class="voice-wave-wrap">
+                        <div id="voice-waveform" class="voice-waveform" role="slider" tabindex="0" aria-label="Sesli not ilerleme çubuğu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                        <div class="voice-time-row">
+                            <span id="voice-time-current">0:00</span>
+                            <span id="voice-time-total">--:--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="voice-note-status" class="voice-note-status" role="status" aria-live="polite"></p>
+                <audio id="voice-note-audio" preload="metadata"></audio>
+            </div>
+
+            <!-- PARLAYAN KALP BUTONU (FİNAL ETKİLEŞİMİ) -->
+            <div class="heart-finale-wrap">
+                <button type="button" id="final-heart-btn" class="final-heart-btn" aria-label="Parlayan kalbe dokun">
+                    <span class="heart-halo" aria-hidden="true"></span>
+                    <svg class="final-heart-svg" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M32 54.5S10 40.6 10 24.4C10 16.5 16.2 10.5 23.6 10.5c4.5 0 8.2 2.4 8.4 5.8.2-3.4 3.9-5.8 8.4-5.8 7.4 0 13.6 6 13.6 13.9C54 40.6 32 54.5 32 54.5z"/>
+                    </svg>
+                </button>
+                <span class="heart-finale-hint" id="heart-finale-hint">Kalbe dokun ✨</span>
+                <p id="heart-finale-msg" class="heart-finale-msg" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- MİNİMALİST "28 ARALIK 2025" GECE GÖKYÜZÜ / TAKIMYILDIZ KARTI -->
+        <section id="starmap-section" class="starmap-section" aria-label="28 Aralık 2025 Gece Gökyüzü Haritası">
+            <div class="section-eyebrow">BÖLÜM V — O GECENİN GÖKYÜZÜ</div>
+            <div class="starmap-card">
+                <div class="starmap-visual">
+                    <svg class="starmap-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="28 Aralık 2025 kış gecesi takımyıldız haritası">
+                        <defs>
+                            <radialGradient id="skyDiscGrad" cx="50%" cy="46%" r="54%">
+                                <stop offset="0%" stop-color="#172347"/>
+                                <stop offset="70%" stop-color="#0D142B"/>
+                                <stop offset="100%" stop-color="#080C1A"/>
+                            </radialGradient>
+                            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.9"/>
+                                <stop offset="100%" stop-color="#F5B041" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Dış ince altın astroloji/astronomi çerçevesi -->
+                        <circle cx="180" cy="180" r="168" stroke="#F5B041" stroke-opacity="0.28" stroke-width="0.9"/>
+                        <circle cx="180" cy="180" r="162" fill="url(#skyDiscGrad)" stroke="#FDE68A" stroke-opacity="0.48" stroke-width="1"/>
+                        <circle cx="180" cy="180" r="118" stroke="#F5B041" stroke-opacity="0.12" stroke-width="0.7" stroke-dasharray="2 5"/>
+                        <circle cx="180" cy="180" r="68" stroke="#F5B041" stroke-opacity="0.1" stroke-width="0.7" stroke-dasharray="2 5"/>
+
+                        <!-- İnce göksel eksenler & ekliptik yayı -->
+                        <line x1="180" y1="18" x2="180" y2="342" stroke="#F5B041" stroke-opacity="0.1" stroke-width="0.6"/>
+                        <line x1="18" y1="180" x2="342" y2="180" stroke="#F5B041" stroke-opacity="0.1" stroke-width="0.6"/>
+                        <path d="M36 244 Q180 124 324 116" stroke="#FDE68A" stroke-opacity="0.16" stroke-width="0.8" stroke-dasharray="3 4"/>
+
+                        <!-- Yön işaretleri (K / D / G / B) -->
+                        <g fill="#FDE68A" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" text-anchor="middle">
+                            <text x="180" y="13">K</text>
+                            <text x="180" y="355">G</text>
+                            <text x="351" y="183">D</text>
+                            <text x="9" y="183">B</text>
+                        </g>
+
+                        <!-- Aralık Kış Takımyıldızları (İnce Altın Çizgiler) -->
+                        <!-- 1. Orion (Avcı — Aralık gecesinin simgesi) -->
+                        <g stroke="#FDE68A" stroke-opacity="0.46" stroke-width="0.85" stroke-linecap="round">
+                            <line x1="154" y1="186" x2="202" y2="191"/>
+                            <line x1="154" y1="186" x2="170" y2="226"/>
+                            <line x1="202" y1="191" x2="186" y2="228"/>
+                            <line x1="170" y1="226" x2="178" y2="227"/>
+                            <line x1="178" y1="227" x2="186" y2="228"/>
+                            <line x1="170" y1="226" x2="158" y2="274"/>
+                            <line x1="186" y1="228" x2="208" y2="270"/>
+                            <line x1="158" y1="274" x2="208" y2="270"/>
+                        </g>
+
+                        <!-- 2. Cassiopeia (Kuzeybatı W takımyıldızı) -->
+                        <g stroke="#FDE68A" stroke-opacity="0.4" stroke-width="0.8" stroke-linecap="round">
+                            <polyline points="92,102 108,86 124,99 142,84 156,96"/>
+                        </g>
+
+                        <!-- 3. Ursa Minor / Polaris (Kutup Yıldızı) -->
+                        <g stroke="#FDE68A" stroke-opacity="0.34" stroke-width="0.75" stroke-linecap="round">
+                            <polyline points="180,104 196,96 212,92 228,84 242,92 238,107 222,104 212,92"/>
+                        </g>
+
+                        <!-- 4. Taurus / Boğa & Ülker (Pleiades) -->
+                        <g stroke="#FDE68A" stroke-opacity="0.36" stroke-width="0.75" stroke-linecap="round">
+                            <polyline points="86,192 104,178 122,172 134,160"/>
+                            <polyline points="104,178 118,192 136,196"/>
+                        </g>
+
+                        <!-- 5. Canis Major / Sirius -->
+                        <g stroke="#FDE68A" stroke-opacity="0.38" stroke-width="0.8" stroke-linecap="round">
+                            <polyline points="244,246 266,238 282,256 262,276 244,246"/>
+                        </g>
+
+                        <!-- 6. Gemini / İkizler -->
+                        <g stroke="#FDE68A" stroke-opacity="0.34" stroke-width="0.75" stroke-linecap="round">
+                            <polyline points="236,138 256,154 274,176"/>
+                            <polyline points="250,128 270,144 288,164"/>
+                            <line x1="236" y1="138" x2="250" y2="128"/>
+                        </g>
+
+                        <!-- Parlak Ana Yıldızlar -->
+                        <g>
+                            <!-- Sirius parıltısı -->
+                            <circle cx="244" cy="246" r="10" fill="url(#starGlow)"/>
+                            <circle cx="244" cy="246" r="2.6" fill="#FFFDF5"/>
+                            <!-- Polaris -->
+                            <circle cx="180" cy="104" r="9" fill="url(#starGlow)"/>
+                            <circle cx="180" cy="104" r="2.3" fill="#FFFDF5"/>
+                            <!-- Betelgeuse & Rigel (Orion) -->
+                            <circle cx="154" cy="186" r="7.5" fill="url(#starGlow)"/>
+                            <circle cx="154" cy="186" r="2.2" fill="#FDE68A"/>
+                            <circle cx="208" cy="270" r="8" fill="url(#starGlow)"/>
+                            <circle cx="208" cy="270" r="2.3" fill="#FFFDF5"/>
+                            <!-- Orion Kemeri & diğer düğümler -->
+                            <circle cx="202" cy="191" r="1.7" fill="#FDF6E3"/>
+                            <circle cx="170" cy="226" r="1.8" fill="#FDE68A"/>
+                            <circle cx="178" cy="227" r="1.9" fill="#FFFDF5"/>
+                            <circle cx="186" cy="228" r="1.8" fill="#FDE68A"/>
+                            <circle cx="158" cy="274" r="1.7" fill="#FDF6E3"/>
+                            <!-- Cassiopeia -->
+                            <circle cx="92" cy="102" r="1.7" fill="#FDF6E3"/>
+                            <circle cx="108" cy="86" r="1.9" fill="#FDE68A"/>
+                            <circle cx="124" cy="99" r="1.8" fill="#FFFDF5"/>
+                            <circle cx="142" cy="84" r="1.7" fill="#FDE68A"/>
+                            <circle cx="156" cy="96" r="1.6" fill="#FDF6E3"/>
+                            <!-- Aldebaran & Pleiades -->
+                            <circle cx="122" cy="172" r="2.1" fill="#F5B041"/>
+                            <circle cx="86" cy="192" r="1.5" fill="#FDF6E3"/>
+                            <circle cx="104" cy="178" r="1.4" fill="#FDF6E3"/>
+                            <circle cx="94" cy="146" r="1.2" fill="#FDE68A"/>
+                            <circle cx="98" cy="149" r="1.1" fill="#FFFDF5"/>
+                            <circle cx="91" cy="151" r="1.0" fill="#FDF6E3"/>
+                            <!-- Gemini & Ursa Minor -->
+                            <circle cx="236" cy="138" r="1.9" fill="#FFFDF5"/>
+                            <circle cx="250" cy="128" r="2.0" fill="#FDE68A"/>
+                            <circle cx="266" cy="238" r="1.5" fill="#FDF6E3"/>
+                            <circle cx="282" cy="256" r="1.5" fill="#FDF6E3"/>
+                            <circle cx="262" cy="276" r="1.6" fill="#FDE68A"/>
+                            <circle cx="228" cy="84" r="1.4" fill="#FDF6E3"/>
+                            <circle cx="242" cy="92" r="1.3" fill="#FDF6E3"/>
+                        </g>
+
+                        <!-- İnce arka plan yıldız tozları -->
+                        <g fill="#FDF6E3" fill-opacity="0.45">
+                            <circle cx="64" cy="132" r="0.9"/><circle cx="72" cy="236" r="1.0"/>
+                            <circle cx="114" cy="264" r="0.9"/><circle cx="144" cy="138" r="0.8"/>
+                            <circle cx="192" cy="64" r="0.9"/><circle cx="284" cy="112" r="1.0"/>
+                            <circle cx="304" cy="198" r="0.9"/><circle cx="220" cy="306" r="1.0"/>
+                            <circle cx="136" cy="304" r="0.8"/><circle cx="60" cy="174" r="0.8"/>
+                            <circle cx="294" cy="222" r="0.8"/><circle cx="164" cy="64" r="0.9"/>
+                            <circle cx="212" cy="158" r="0.9"/><circle cx="128" cy="234" r="0.8"/>
+                            <circle cx="272" cy="296" r="0.8"/><circle cx="182" cy="318" r="0.9"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="starmap-meta">
+                    <span class="starmap-coords">41°12'K · 32°37'D · KIŞ GÖKYÜZÜ</span>
+                    <p class="starmap-caption">28 ARALIK 2025 • GÖKYÜZÜNÜN EN GÜZEL HALİ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. YIL ZAMAN KAPSÜLÜ (DİJİTAL HATIRA KARTI) -->
+        <section id="timecapsule-section" class="timecapsule-section" aria-label="2. Yıl Zaman Kapsülü">
+            <div class="section-eyebrow">BÖLÜM VI — GELECEĞE BİR HATIRA</div>
+            <div class="timecapsule-card">
+                <span class="capsule-date-chip">28.12.2026 → 28.12.2027</span>
+                <h2 class="capsule-title">28 Aralık 2027'ye Bir Not Bırak</h2>
+                <p class="capsule-subtitle">
+                    2. yılımız için küçük bir dilek, bir söz veya bir hayal yaz. Mühürlediğinde bugünün tarihiyle şık bir hatıra kartı olarak cihazına kaydedebilirsin.
+                </p>
+
+                <label for="capsule-note-input" class="sr-only">28 Aralık 2027 için notun</label>
+                <textarea
+                    id="capsule-note-input"
+                    class="capsule-textarea"
+                    rows="4"
+                    maxlength="360"
+                    placeholder="2. yılımızda birlikte görmek, yaşamak veya hatırlamak istediğin bir not yaz..."
+                ></textarea>
+                <div class="capsule-meta-row">
+                    <span class="capsule-seal-date">Mühür Tarihi: 28.12.2026</span>
+                    <span id="capsule-char-count" class="capsule-char-count">0 / 360</span>
+                </div>
+
+                <div class="capsule-actions">
+                    <button type="button" id="btn-capsule-download" class="capsule-btn-primary">
+                        Kapsülü Mühürle &amp; İndir
+                    </button>
+                    <button type="button" id="btn-capsule-copy" class="capsule-btn-secondary">
+                        Notu Kopyala
+                    </button>
+                </div>
+
+                <p id="capsule-status" class="capsule-status" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- 1. YIL ÖZEL İSTEK KUPONU -->
+        <section id="coupon-section" class="coupon-section" aria-label="1. Yıl Özel İstek Kuponu">
+            <div class="section-eyebrow">BÖLÜM VII — SADECE SENİN İÇİN</div>
+            <div class="golden-coupon" id="golden-coupon">
+                <div class="coupon-notch notch-left" aria-hidden="true"></div>
+                <div class="coupon-notch notch-right" aria-hidden="true"></div>
+
+                <div class="coupon-inner">
+                    <div class="coupon-top-meta">
+                        <span>✦ ALTIN BİLET · NO: 28-12-2026 ✦</span>
+                        <span>GEÇERLİLİK: ÖMÜR BOYU</span>
+                    </div>
+
+                    <h2 class="coupon-title">Sınırsız Dilek &amp; 1. Yıl Telafi Kuponu</h2>
+                    <p class="coupon-desc">
+                        Bu kuponun sahibi <strong>Nehir</strong>, dilediği herhangi bir gün, saat veya mevsimde
+                        istediği bir dileği, sürprizi veya telafiyi <em>itirazsız</em> gerçekleştirme hakkına sahiptir.
+                    </p>
+
+                    <div class="coupon-divider" aria-hidden="true">
+                        <span>★</span>
+                    </div>
+
+                    <div class="coupon-bottom-meta">
+                        <div>
+                            <small>SAHİBİ</small>
+                            <strong>Nehir ✨</strong>
+                        </div>
+                        <div>
+                            <small>ONAYLAYAN</small>
+                            <strong>Taha &amp; Leo (Fırfır) 🐾</strong>
+                        </div>
+                        <div>
+                            <small>DURUM</small>
+                            <strong class="coupon-valid">AKTİF · ÖMÜR BOYU</strong>
+                        </div>
+                    </div>
+
+                    <div class="coupon-screenshot-tip">
+                        📸 Ekran görüntüsü alıp Taha'ya göndererek istediğin an kullanabilirsin!
+                    </div>
+                </div>
+            </div>
+
+            <!-- SANAL SARILMA BUTONU (MİNİMALİST HAPTIC & VIGNETTE) -->
+            <div class="virtual-hug-wrap">
+                <button type="button" id="virtual-hug-btn" class="virtual-hug-btn" aria-label="Sanal sarılma gönder">
+                    Bana Sarıl 🤍
+                </button>
+                <p id="virtual-hug-msg" class="virtual-hug-msg" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <footer class="story-footer">
+            <p>28 Aralık 2025 → Sonsuzluk · Nehir için sevgiyle kodlandı ❄️</p>
+        </footer>
+    </main>
+
+    <!-- =====================================================================
+         ÖZEL DETAY: LEO ("FIRFIR") — GRİ BRITISH BLUE POINT + KIRMIZI ATKI (SVG)
+         ===================================================================== -->
+    <div id="leo-companion" class="leo-companion" aria-live="polite">
+        <div id="leo-bubble" class="leo-bubble" role="status"></div>
+        <div id="leo-purr-bubble" class="leo-purr-bubble" role="status" aria-hidden="true">*kafasını sürtüyor* mırrr... 🐾</div>
+        <div id="leo-hearts" class="leo-hearts" aria-hidden="true"></div>
+        <div id="leo-nuzzle-wrap" class="leo-nuzzle-wrap">
+            <button type="button" id="leo-btn" class="leo-btn" aria-label="Kedimiz Leo (Fırfır) ile konuş" title="Leo'ya (Fırfır) dokun! 🐾">
+            <svg class="leo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Yumuşak gölge -->
+                <ellipse cx="60" cy="112" rx="34" ry="6" fill="rgba(0,0,0,0.35)"/>
+                <!-- Kuyruk (British Blue Point koyu gri ucu) -->
+                <path d="M88 94 C105 90, 110 72, 100 62 C95 57, 89 62, 92 68 C96 76, 92 84, 83 87" fill="none" stroke="#6E7B8B" stroke-width="9" stroke-linecap="round"/>
+                <!-- Tüylü krem-gri gövde -->
+                <ellipse cx="60" cy="92" rx="28" ry="20" fill="#D5D8DC"/>
+                <ellipse cx="60" cy="95" rx="20" ry="13" fill="#E6E8EC"/>
+                <!-- Kulaklar (British Blue Point koyu mavi-gri uçlar) -->
+                <path d="M29 44 L23 18 L47 30 Z" fill="#6E7B8B" stroke="#566270" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M31 40 L28 24 L42 32 Z" fill="#E8B7C2" opacity="0.72"/>
+                <path d="M91 44 L97 18 L73 30 Z" fill="#6E7B8B" stroke="#566270" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M89 40 L92 24 L78 32 Z" fill="#E8B7C2" opacity="0.72"/>
+                <!-- Tatlı tombul tüylü kafa -->
+                <ellipse cx="60" cy="54" rx="33" ry="27" fill="#D5D8DC"/>
+                <!-- Yanak tüyleri -->
+                <ellipse cx="32" cy="60" rx="8" ry="6" fill="#DCE0E4"/>
+                <ellipse cx="88" cy="60" rx="8" ry="6" fill="#DCE0E4"/>
+                <!-- British Blue Point ikonik yüz maskesi (burun çevresi yumuşak mavi-gri gölge) -->
+                <ellipse cx="60" cy="59" rx="18" ry="13" fill="#8C99A8" opacity="0.78"/>
+                <ellipse cx="60" cy="62" rx="12" ry="8" fill="#6E7B8B" opacity="0.88"/>
+                <!-- İri buz mavisi gözler -->
+                <g class="leo-eyes">
+                    <circle cx="46" cy="51" r="6.8" fill="#5DADE2"/>
+                    <circle cx="46" cy="51" r="4.1" fill="#17202A"/>
+                    <circle cx="44" cy="48.8" r="1.9" fill="#FFFFFF"/>
+                    <circle cx="48" cy="53" r="0.9" fill="#FFFFFF"/>
+
+                    <circle cx="74" cy="51" r="6.8" fill="#5DADE2"/>
+                    <circle cx="74" cy="51" r="4.1" fill="#17202A"/>
+                    <circle cx="72" cy="48.8" r="1.9" fill="#FFFFFF"/>
+                    <circle cx="76" cy="53" r="0.9" fill="#FFFFFF"/>
+                </g>
+                <!-- Kafa sürterken beliren mutlu kısık gözler (^ ^) -->
+                <g class="leo-eyes-happy" aria-hidden="true">
+                    <path d="M39.5 52.5 Q46 46.5 52.5 52.5" fill="none" stroke="#2D3748" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M67.5 52.5 Q74 46.5 80.5 52.5" fill="none" stroke="#2D3748" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
+                <!-- Minik koyu gri/pembe burun & gülümseyen ağız -->
+                <path d="M56.5 59.5 Q60 57.5 63.5 59.5 L60 63.5 Z" fill="#4A5568"/>
+                <path d="M60 63.5 Q56 67 52.5 65 M60 63.5 Q64 67 67.5 65" fill="none" stroke="#2D3748" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Tatlı pembe yanak allığı -->
+                <ellipse cx="37" cy="59" rx="4.5" ry="2.4" fill="#F1948A" opacity="0.45"/>
+                <ellipse cx="83" cy="59" rx="4.5" ry="2.4" fill="#F1948A" opacity="0.45"/>
+                <!-- Bıyıklar -->
+                <g stroke="#85929E" stroke-width="1.3" stroke-linecap="round" opacity="0.85">
+                    <line x1="22" y1="57" x2="36" y2="59"/>
+                    <line x1="21" y1="62" x2="36" y2="62.5"/>
+                    <line x1="98" y1="57" x2="84" y2="59"/>
+                    <line x1="99" y1="62" x2="84" y2="62.5"/>
+                </g>
+                <!-- KIRMIZI KIŞ ATKISI (Örgü detaylı) -->
+                <path d="M32 75 Q60 85 88 75 Q90 83 84 86 Q60 95 36 86 Q30 83 32 75 Z" fill="#C0392B" stroke="#922B21" stroke-width="1.5"/>
+                <!-- Atkı sarı/altın örgü çizgileri -->
+                <path d="M44 79 L42 87 M56 81 L55 89 M68 81 L69 89 M79 79 L81 86" stroke="#F5B041" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+                <!-- Sarkan atkı ucu & püsküller -->
+                <path d="M69 84 L78 83 L81 105 L70 106 Z" fill="#E74C3C" stroke="#922B21" stroke-width="1.4" stroke-linejoin="round"/>
+                <line x1="72" y1="106" x2="71.5" y2="111" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="75.5" y1="106" x2="75.5" y2="111.5" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="79" y1="105.5" x2="79.5" y2="111" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Ön patiler (mavi-gri point uçlu) -->
+                <ellipse cx="45" cy="106" rx="8.5" ry="5.5" fill="#7B8898"/>
+                <ellipse cx="64" cy="107" rx="8.5" ry="5.5" fill="#7B8898"/>
+            </svg>
+            <span class="leo-name-tag">Leo 🐾</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- FOTOĞRAF KALBİ LIGHTBOX (BÜYÜK GÖRÜNÜM) -->
+    <div id="heart-lightbox" class="heart-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Fotoğraf Önizleme">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Kapat">×</button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Önceki fotoğraf">‹</button>
+        <figure class="lightbox-figure" id="lightbox-figure">
+            <img id="lightbox-img" class="lightbox-img" src="" alt="Bizden bir kare">
+            <div id="lightbox-fallback" class="lightbox-fallback hidden" aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20.6l-1.35-1.23C5.8 14.95 2.6 12.05 2.6 8.5 2.6 5.6 4.88 3.4 7.75 3.4c1.62 0 3.18.76 4.25 1.96 1.07-1.2 2.63-1.96 4.25-1.96 2.87 0 5.15 2.2 5.15 5.1 0 3.55-3.2 6.45-8.05 10.87L12 20.6z"/>
+                </svg>
+                <span id="lightbox-fallback-text">Bu kare henüz sunucuya yüklenmemiş</span>
+            </div>
+            <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+        </figure>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Sonraki fotoğraf">›</button>
+    </div>
+
+    <!-- SANAL SARILMA EKRAN KENARI IŞIK HALESİ (VIGNETTE) -->
+    <div id="hug-vignette-overlay" class="hug-vignette-overlay" aria-hidden="true"></div>
+
+    <!-- GECE GÖKYÜZÜNDE YAKALANABİLİR KAYAN YILDIZ KATMANI & DİLEK BİLDİRİMİ (TOAST) -->
+    <div id="shooting-star-layer" class="shooting-star-layer" aria-hidden="true"></div>
+    <div id="wish-toast" class="wish-toast" role="status" aria-live="polite"></div>
+
+    <!-- OPSİYONEL ARKA PLAN MÜZİĞİ (mobil uyumlu preload + playsinline) -->
+    <audio id="bg-music-audio" preload="auto" playsinline webkit-playsinline loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+        <source src="/28aralik/assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="app.js?v=18"></script>
+</body>
+</html>

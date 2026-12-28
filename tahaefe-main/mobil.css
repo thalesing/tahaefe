@@ -1,0 +1,225 @@
+/* ==========================================================================
+   MOBİL & DOKUNMATİK CİHAZ OPTİMİZASYONU (mobil.css)
+   Dokunmatik cihazlarda özel imleci otomatik gizler, küçük ekranlarda
+   HUD kartlarını ve yeni bileşenleri taşmadan responsive hizalar.
+   ========================================================================== */
+
+/* Dokunmatik cihazlar: özel imleci kapat, doğal dokunma deneyimi */
+@media (hover: none), (pointer: coarse) {
+    body,
+    .spec-item,
+    .stark-button,
+    .project-card,
+    .project-btn,
+    .secret-protocol,
+    .hud-ctrl-btn,
+    .filter-btn,
+    .detail-toggle-btn,
+    .jarvis-btn,
+    .quick-link-btn,
+    .transmit-btn,
+    .terminal-fab,
+    .term-chip,
+    .terminal-close,
+    .terminal-run-btn,
+    .modal-close-x,
+    .pm-action-btn,
+    button,
+    a {
+        cursor: auto !important;
+    }
+
+    #custom-cursor {
+        display: none !important;
+    }
+
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    a, button {
+        touch-action: manipulation;
+    }
+}
+
+/* Orta ekranlar (Tablet / Dar Masaüstü): Üst bar ve köşe HUD çakışmasını önle */
+@media (max-width: 1140px) {
+    .hud-top-left { top: 76px; left: 20px; }
+    .hud-top-right { top: 76px; right: 20px; }
+    .hud-bottom-left { bottom: 24px; left: 20px; }
+    .hud-bottom-right { bottom: 24px; right: 20px; }
+    body { padding-top: 92px; }
+}
+
+/* Mobil ve küçük tablet görünümü */
+@media (max-width: 768px) {
+    body {
+        padding: 76px 0 88px;
+        font-size: 15px;
+    }
+
+    .container {
+        width: 94%;
+        padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Üst HUD Kontrol Barı */
+    .hud-top-bar {
+        top: 10px;
+        padding: 6px 10px;
+        gap: 5px;
+        border-radius: 14px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start;
+    }
+
+    .hud-top-bar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hud-ctrl-btn {
+        padding: 6px 9px;
+        font-size: 0.7rem;
+        letter-spacing: 0.4px;
+    }
+
+    .hud-bar-sep {
+        height: 14px;
+    }
+
+    /* Köşe HUD: Mobilde içeriği kapatmayacak kadar kompakt */
+    .hud-overlay {
+        padding: 0;
+        font-size: 0.56em;
+        opacity: 0.72;
+    }
+
+    .hud-top-left { top: 64px; left: 10px; }
+    .hud-top-right { top: 64px; right: 10px; }
+    .hud-bottom-left { display: none; }
+    .hud-bottom-right { bottom: 16px; right: 10px; }
+
+    .hud-box {
+        padding: 2px 6px;
+        margin-bottom: 3px;
+        border-width: 1px;
+    }
+
+    .hud-label { font-size: 0.74em; margin-bottom: 0; }
+    .hud-value { letter-spacing: 0.4px; }
+    .radar-box { padding: 4px; }
+    .radar-circle { width: 32px; height: 32px; }
+
+    .corner-bracket { width: 12px; height: 12px; border-width: 1px; opacity: 0.4; }
+    .top-left { top: 5px; left: 5px; }
+    .top-right { top: 5px; right: 5px; }
+    .bottom-left { bottom: 5px; left: 5px; }
+    .bottom-right { bottom: 5px; right: 5px; }
+
+    /* Açılış ekranı */
+    .boot-logo { font-size: 1.75em; letter-spacing: 3px; margin-bottom: 18px; }
+    .boot-loader-container { width: min(260px, 74vw); }
+
+    /* Hologram ve reaktör */
+    .reactor-section { height: 220px; margin-bottom: 6px; }
+    .hologram-base { width: 130px; height: 130px; bottom: 10px; }
+    .hologram-beam { width: 100px; height: 125px; bottom: 48px; }
+    .arc-reactor { width: 108px; height: 108px; }
+    .core { width: 30px; height: 30px; }
+
+    /* Başlıklar */
+    .hero-title { font-size: 1.35em; letter-spacing: 2px; margin: 12px 0 6px; }
+    .hero-name { font-size: 1.08em; letter-spacing: 2px; }
+    .hero-subtitle { font-size: 0.85em; }
+
+    /* Kartlar */
+    .cards-layout { gap: 14px; margin-top: 20px; }
+    .card {
+        flex: 1 1 100%;
+        min-width: 0;
+        padding: 16px;
+        font-size: 0.94em;
+        backdrop-filter: none;
+    }
+    .card h2 { font-size: 1.06em; padding-bottom: 8px; }
+
+    .specs-grid {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 10px;
+    }
+
+    .spec-item { padding: 8px 10px; }
+    .spec-icon { font-size: 1.2em; }
+    .spec-value { font-size: 0.82em; }
+
+    /* Yetenekler */
+    .sb-name { font-size: 0.9em; }
+    .skill-box-pro { margin-bottom: 18px; }
+    .skill-chip { font-size: 0.7em; padding: 2px 7px; }
+
+    /* Projeler & Filtreler */
+    .section-title { margin: 28px 0 14px; }
+    .section-title span { letter-spacing: 2px; font-size: 0.76em; }
+
+    .project-filters { gap: 7px; margin-bottom: 16px; }
+    .filter-btn { padding: 7px 12px; font-size: 0.74em; }
+
+    .project-grid { grid-template-columns: 1fr; gap: 14px; }
+    .project-card { padding: 16px; backdrop-filter: none; }
+    .project-icon { font-size: 1.6em; }
+    .project-name { font-size: 1em; }
+    .project-desc { font-size: 0.82em; margin-bottom: 12px; }
+    .tag { font-size: 0.68em; padding: 2px 7px; }
+    .project-meta { flex-wrap: wrap; gap: 8px; }
+
+    /* İletişim & Form */
+    .stark-button { padding: 10px 20px; font-size: 12px; margin-top: 28px; }
+    .comm-link-wrapper { margin-top: 34px; }
+    .jarvis-btn { padding: 12px 18px; font-size: 0.88em; width: 100%; }
+    .comm-form-card { padding: 16px; backdrop-filter: none; }
+    .form-grid-2 { grid-template-columns: 1fr; gap: 0; }
+    .transmit-btn { width: 100%; }
+
+    /* Modallar */
+    .modal-content {
+        width: 100%;
+        padding: 18px;
+        max-height: 84vh;
+    }
+    .modal-text { min-height: 100px; font-size: 0.86em; }
+    .pm-two-col { grid-template-columns: 1fr; }
+    .pm-actions { flex-direction: column; }
+    .pm-action-btn { justify-content: center; width: 100%; }
+
+    /* Terminal */
+    .terminal-fab {
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        left: 14px;
+        transform: none;
+        padding: 8px 14px;
+        font-size: 0.76em;
+    }
+    .terminal-fab kbd { display: none; }
+
+    .jarvis-terminal {
+        bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+        width: calc(100vw - 20px);
+    }
+
+    .terminal-output { height: 190px; font-size: 0.78em; }
+    .terminal-chips { padding: 6px 10px; gap: 5px; }
+    .term-chip { font-size: 0.7em; padding: 3px 8px; }
+
+    /* Nehir gizli mesajı dar ekranda taşmasın */
+    .secret-protocol { max-width: 100%; }
+    .hidden-message { font-size: 0.82em; white-space: normal; text-align: left; }
+}
+
+@media (max-width: 380px) {
+    .hero-title { font-size: 1.15em; letter-spacing: 1px; }
+    .hero-name { font-size: 0.96em; letter-spacing: 1px; }
+    .reactor-section { height: 195px; }
+    .specs-grid { grid-template-columns: 1fr; }
+}
